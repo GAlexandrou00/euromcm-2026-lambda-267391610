@@ -1,0 +1,609 @@
+{
+  "schema_version": 1,
+  "study": {
+    "problem": "EuroMCM 2026 Lambda: The Switching Point",
+    "team": "267391610",
+    "scope": "fully synthetic simulation",
+    "parameter_status": "hypothetical assumptions; not empirical measurements",
+    "implementation_status": "numerical study and local report/reproduction complete; external submission checks remain"
+  },
+  "units": {
+    "time": "seconds since simulated midnight",
+    "work": "normalised computational-work units",
+    "power": "watts",
+    "energy": "kWh",
+    "carbon_intensity": "gCO2/kWh",
+    "emissions": "gCO2",
+    "joules_per_kWh": 3600000
+  },
+  "ordering": {
+    "tasks": [
+      "routine",
+      "reasoning",
+      "open_ended"
+    ],
+    "actions": [
+      "A_standard",
+      "A_additional",
+      "B_standard",
+      "B_additional"
+    ],
+    "sites": [
+      "A",
+      "B",
+      "C"
+    ],
+    "servers": "zero-based ascending integer IDs within each site",
+    "event_priority": [
+      "inference_completions",
+      "carbon_and_availability_changes",
+      "answer_returns_and_check_completions",
+      "routing_completions",
+      "redispatch_triggers_and_arrivals",
+      "inference_starts"
+    ],
+    "routing_completion_ties": [
+      "original_arrival_time",
+      "request_id"
+    ]
+  },
+  "randomness": {
+    "generator": "numpy.random.Generator(PCG64(SeedSequence(keys)))",
+    "history_seed": 20261015,
+    "split_seed": 20261014,
+    "evaluation_seeds": [
+      20261016,
+      20261017,
+      20261018,
+      20261019,
+      20261020
+    ],
+    "stream_ids": {
+      "arrivals": 0,
+      "categories": 1,
+      "hidden_difficulty": 2,
+      "difficulty_noise": 3,
+      "size": 4,
+      "urgency": 5,
+      "outcome_uniforms": 6,
+      "checking_scores": 7,
+      "mixture_choices": 8
+    },
+    "ordinary_keys": [
+      "root_seed",
+      "stream_id"
+    ],
+    "burst_population_key": 9,
+    "burst_keys": [
+      "root_seed",
+      "burst_population_key",
+      "stream_id"
+    ],
+    "split_rule": "PCG64 Generator with split_seed; permute request IDs; first fit_count fit, remaining validation_count validate",
+    "bank_rule": "same request/action outcomes and scores for every policy in a scenario/seed; no action outcome redrawn"
+  },
+  "history": {
+    "request_count": 5000,
+    "fit_count": 4000,
+    "validation_count": 1000,
+    "split_unit": "request; all action outcomes remain together"
+  },
+  "requests": {
+    "evaluation_seconds": 86400,
+    "arrivals": {
+      "process": "homogeneous_poisson",
+      "window_start_seconds": 28800,
+      "window_end_seconds": 57600,
+      "expected_count": 5000
+    },
+    "task_probabilities": {
+      "routine": 0.4,
+      "reasoning": 0.3,
+      "open_ended": 0.3
+    },
+    "hidden_difficulty": {
+      "distribution": "uniform",
+      "low": 0.0,
+      "high": 1.0
+    },
+    "observed_difficulty": {
+      "formula": "clip(hidden_difficulty + noise, clip_low, clip_high)",
+      "noise_distribution": "normal",
+      "noise_mean": 0.0,
+      "noise_std": 0.15,
+      "clip_low": 0.0,
+      "clip_high": 1.0
+    },
+    "size": {
+      "distribution": "uniform",
+      "low": 0.5,
+      "high": 1.5
+    },
+    "urgency": {
+      "urgent_probability": 0.5,
+      "independent_of_task": true,
+      "urgent_deadline_seconds": 30,
+      "deferrable_deadline_seconds": 7200
+    }
+  },
+  "quality_generator": {
+    "formula": "sigmoid(alpha[model,task] - difficulty_coefficient*d + effort_gain[effort])",
+    "difficulty_coefficient": 3.0,
+    "alpha": {
+      "A": {
+        "routine": 4.5,
+        "reasoning": 3.0,
+        "open_ended": 2.4
+      },
+      "B": {
+        "routine": 4.0,
+        "reasoning": 4.5,
+        "open_ended": 4.0
+      }
+    },
+    "effort_gain": {
+      "standard": 0.0,
+      "additional": 0.7
+    },
+    "outcome_distribution": "bernoulli",
+    "conditional_action_draws": "independent given task category and hidden request difficulty",
+    "checking_score": {
+      "acceptable": {
+        "distribution": "beta",
+        "alpha": 4.0,
+        "beta": 2.0
+      },
+      "unacceptable": {
+        "distribution": "beta",
+        "alpha": 2.0,
+        "beta": 4.0
+      }
+    },
+    "task_criteria": {
+      "routine": "correct required fields/labels and requested structure",
+      "reasoning": "correct required conclusion and material reasoning requirements",
+      "open_ended": "relevant, sufficiently complete, instruction-following, no material unsupported content"
+    }
+  },
+  "actions": {
+    "A_standard": {
+      "model": "A",
+      "effort": "standard",
+      "work_per_size": 1.0,
+      "seconds_per_size": 2.0
+    },
+    "A_additional": {
+      "model": "A",
+      "effort": "additional",
+      "work_per_size": 2.0,
+      "seconds_per_size": 4.0
+    },
+    "B_standard": {
+      "model": "B",
+      "effort": "standard",
+      "work_per_size": 3.0,
+      "seconds_per_size": 6.0
+    },
+    "B_additional": {
+      "model": "B",
+      "effort": "additional",
+      "work_per_size": 6.0,
+      "seconds_per_size": 12.0
+    }
+  },
+  "resources": {
+    "active_inference_power_watts": 100.0,
+    "router": {
+      "seconds": 0.01,
+      "watts": 5.0,
+      "work": 0.001
+    },
+    "checker": {
+      "seconds": 0.05,
+      "watts": 5.0,
+      "work": 0.01
+    },
+    "control_site": "A",
+    "control_capacity": "sufficiently provisioned; no inference-server reservation",
+    "energy_includes": [
+      "active inference",
+      "actual routing searches",
+      "actual checks"
+    ],
+    "energy_excludes": [
+      "idle servers",
+      "cooling",
+      "network electricity",
+      "embodied hardware"
+    ]
+  },
+  "sites": {
+    "A": {
+      "servers": 1,
+      "communication_round_trip_seconds": 0.05,
+      "carbon_profile": {
+        "kind": "constant",
+        "value": 100.0
+      },
+      "eligible_actions": [
+        "A_standard",
+        "A_additional",
+        "B_standard",
+        "B_additional"
+      ]
+    },
+    "B": {
+      "servers": 2,
+      "communication_round_trip_seconds": 0.1,
+      "carbon_profile": {
+        "kind": "cosine",
+        "offset": 250.0,
+        "amplitude": 200.0,
+        "period_seconds": 86400,
+        "time_shift_seconds": 0
+      },
+      "eligible_actions": [
+        "A_standard",
+        "A_additional",
+        "B_standard",
+        "B_additional"
+      ]
+    },
+    "C": {
+      "servers": 3,
+      "communication_round_trip_seconds": 0.15,
+      "carbon_profile": {
+        "kind": "constant",
+        "value": 350.0
+      },
+      "eligible_actions": [
+        "A_standard",
+        "A_additional",
+        "B_standard",
+        "B_additional"
+      ]
+    }
+  },
+  "environment": {
+    "carbon_bin_seconds": 900,
+    "carbon_bin_rule": "evaluate profile at bin start; hold constant within bin",
+    "cosine_formula": "offset + amplitude*cos(2*pi*(t-time_shift_seconds)/period_seconds)",
+    "baseline_forecast": "known deterministic baseline profile",
+    "separate_actual_and_forecast": true,
+    "observe_current_bin": true,
+    "communication_outward_fraction": 0.5,
+    "same_action_quality_speed_power_across_sites": true
+  },
+  "estimators": {
+    "regularization": "L2; installed LogisticRegression default with l1_ratio=0",
+    "logistic_params": {
+      "C": 1.0,
+      "solver": "lbfgs",
+      "max_iter": 1000,
+      "tol": 0.0001,
+      "fit_intercept": true,
+      "class_weight": null,
+      "l1_ratio": 0.0
+    },
+    "scaling": {
+      "kind": "standard",
+      "fit_on": "fitting requests only",
+      "ddof": 0,
+      "constant_feature": "zero after centring"
+    },
+    "pre_answer": {
+      "one_estimator_per_action": true,
+      "features": [
+        "observed_difficulty",
+        "size",
+        "task_reasoning",
+        "task_open_ended"
+      ],
+      "task_reference": "routine"
+    },
+    "post_answer": {
+      "pooled": true,
+      "base_features": [
+        "observed_difficulty",
+        "size",
+        "task_reasoning",
+        "task_open_ended"
+      ],
+      "action_reference": "A_standard",
+      "action_indicators": [
+        "A_additional",
+        "B_standard",
+        "B_additional"
+      ],
+      "action_interaction_features": [
+        "observed_difficulty",
+        "task_reasoning",
+        "task_open_ended"
+      ],
+      "score_transform": "logit",
+      "score_clip_epsilon": 1e-06
+    },
+    "online_refit": false,
+    "frozen_during_stress": true
+  },
+  "routing": {
+    "predicted_quality_floor": 0.85,
+    "post_check_threshold": 0.85,
+    "max_executed_attempts": 2,
+    "max_work_per_request": 12.0,
+    "allow_repeated_action": false,
+    "objective": "minimum predicted next-attempt emissions plus applicable control overhead; dispatch counted once",
+    "qualified_ties": [
+      "final_completion",
+      "action_order",
+      "site_order",
+      "server_id",
+      "start_time"
+    ],
+    "quality_fallback": "highest predicted quality among time/capacity/budget-feasible candidates; retain unmet-quality flag",
+    "fallback_ties": [
+      "final_completion",
+      "predicted_emissions",
+      "action_order",
+      "site_order",
+      "server_id",
+      "start_time"
+    ],
+    "no_feasible_candidate": "return previous response flagged if present; otherwise no response",
+    "recovery": "unused action with strictly higher pre-answer prediction than initial action",
+    "final_response": "latest executed response; never hidden-label best",
+    "charge_unsuccessful_search": true,
+    "search_guard": "remaining work >= router.work and remaining time >= router.seconds",
+    "select_at": "routing-operation completion using then-current state",
+    "reset_deadline": false
+  },
+  "scheduling": {
+    "batch_size": 1,
+    "max_lookahead_seconds": 7200,
+    "clock": "continuous discrete-event seconds",
+    "reservations": "binding half-open inference intervals; no concurrent attempts per request",
+    "placement_modes": [
+      "per_action_earliest_completion",
+      "site_earliest_carbon",
+      "flexible_carbon_bins"
+    ],
+    "immediate_nominee_ties": [
+      "predicted_emissions",
+      "site_order",
+      "server_id"
+    ],
+    "flexible_candidates": "earliest free now; earliest free at/after future carbon boundaries; deduplicate; obey original deadline/horizon",
+    "outage_convention_if_selected": "running jobs finish; cancel all unstarted reservations on observed failure, release earmarked work, charge redispatch; recovery time unknown",
+    "optimality_scope": "greedy best within declared candidates; not a global optimum",
+    "emissions_tie_tolerance_gco2": 1e-10
+  },
+  "information_rules": {
+    "hidden_at_runtime": [
+      "true_difficulty",
+      "true_success_probabilities",
+      "acceptance_labels",
+      "unexecuted_checking_scores",
+      "future_arrivals",
+      "future_outages",
+      "future_actual_carbon_under_error"
+    ],
+    "checking_signal_reveal": "executed adaptive response only, through charged checking",
+    "fixed_policies_receive_checks": false,
+    "offline_evaluator_can_read_truth": true
+  },
+  "policies": {
+    "fixed_A": {
+      "kind": "fixed",
+      "action": "A_standard",
+      "placement": "per_action_earliest_completion",
+      "checking": false
+    },
+    "fixed_B": {
+      "kind": "fixed",
+      "action": "B_standard",
+      "placement": "per_action_earliest_completion",
+      "checking": false
+    },
+    "fixed_mixture": {
+      "kind": "fixed_mixture",
+      "action_probabilities": {
+        "A_standard": 0.5,
+        "B_standard": 0.5
+      },
+      "placement": "per_action_earliest_completion",
+      "checking": false,
+      "draw_once_per_request": true
+    },
+    "adaptive_immediate": {
+      "kind": "adaptive",
+      "placement": "per_action_earliest_completion",
+      "checking": true
+    },
+    "adaptive_site_earliest": {
+      "kind": "adaptive",
+      "placement": "site_earliest_carbon",
+      "checking": true
+    },
+    "adaptive_flexible": {
+      "kind": "adaptive",
+      "placement": "flexible_carbon_bins",
+      "checking": true
+    }
+  },
+  "scenarios": {
+    "baseline": {
+      "purpose": "declared opportunity-present illustration",
+      "changes": {},
+      "bank_rule": "baseline"
+    },
+    "flat_equal_carbon": {
+      "purpose": "remove site/time carbon opportunity",
+      "changes": {
+        "all_site_carbon": {
+          "kind": "constant",
+          "value": 250.0
+        }
+      },
+      "bank_rule": "reuse exact baseline request/outcome bank"
+    },
+    "all_urgent": {
+      "purpose": "remove multi-hour time flexibility",
+      "changes": {
+        "urgent_probability": 1.0
+      },
+      "bank_rule": "baseline with urgency/deadlines changed only"
+    },
+    "harder_requests": {
+      "purpose": "harder truth with frozen estimators",
+      "changes": {
+        "hidden_difficulty": {
+          "distribution": "beta",
+          "alpha": 5.0,
+          "beta": 2.0
+        }
+      },
+      "bank_rule": "regenerate affected difficulty, observations, outcomes and scores consistently"
+    },
+    "poor_information": {
+      "purpose": "unreliable quality observations with frozen estimators",
+      "changes": {
+        "difficulty_noise_std": 0.4,
+        "checking_score_acceptable": {
+          "distribution": "beta",
+          "alpha": 3.0,
+          "beta": 3.0
+        },
+        "checking_score_unacceptable": {
+          "distribution": "beta",
+          "alpha": 3.0,
+          "beta": 3.0
+        }
+      },
+      "bank_rule": "retain requests/true outcomes; change difficulty noise and checking scores"
+    },
+    "carbon_error": {
+      "purpose": "wrong future carbon forecast",
+      "changes": {
+        "actual_carbon_time_shift_seconds": {
+          "B": 7200
+        },
+        "forecast_unchanged": true
+      },
+      "bank_rule": "reuse exact baseline request/outcome bank"
+    },
+    "burst": {
+      "purpose": "unannounced demand growth",
+      "changes": {
+        "burst_start_seconds": 43200,
+        "burst_duration_seconds": 900,
+        "total_rate_multiplier": 10.0
+      },
+      "bank_rule": "retain ordinary bank; add independent population at (multiplier-1)*ordinary rate"
+    }
+  },
+  "metrics": {
+    "primary_denominator": "all arriving requests",
+    "service": [
+      "coverage",
+      "acceptable_completion",
+      "acceptable_on_time_completion",
+      "deadline_service_failure"
+    ],
+    "resources": [
+      "work",
+      "kWh",
+      "gCO2",
+      "gCO2_per_arrival",
+      "gCO2_per_acceptable_on_time_completion"
+    ],
+    "breakdown": "task category and overall",
+    "tail_latency_quantile": 0.95,
+    "quantile_method": "linear",
+    "calibration_bins": 10,
+    "empty_group_value": null,
+    "day_summary": "arithmetic mean and min-max of paired daily results; range is not a confidence interval",
+    "rebound_formula": "g_baseline/g_proposed - 1 when 0 < g_proposed < g_baseline; handle no-saving/zero cases explicitly"
+  },
+  "profiles": {
+    "development": {
+      "purpose": "small development/debug workload; never final scientific evidence",
+      "overrides": {
+        "history": {
+          "request_count": 100,
+          "fit_count": 80,
+          "validation_count": 20
+        },
+        "requests": {
+          "arrivals": {
+            "expected_count": 20
+          }
+        }
+      },
+      "experiment_groups": [
+        {
+          "name": "development_baseline",
+          "scenarios": [
+            "baseline"
+          ],
+          "policies": [
+            "fixed_A",
+            "fixed_B",
+            "fixed_mixture",
+            "adaptive_immediate",
+            "adaptive_site_earliest",
+            "adaptive_flexible"
+          ],
+          "seed_count": 1
+        }
+      ]
+    },
+    "final": {
+      "purpose": "planned final study; baseline repeated, initial stress cases illustrative until expanded as needed",
+      "overrides": {},
+      "experiment_groups": [
+        {
+          "name": "main",
+          "scenarios": [
+            "baseline"
+          ],
+          "policies": [
+            "fixed_A",
+            "fixed_B",
+            "fixed_mixture",
+            "adaptive_immediate",
+            "adaptive_site_earliest",
+            "adaptive_flexible"
+          ],
+          "seed_count": 5
+        },
+        {
+          "name": "low_opportunity",
+          "scenarios": [
+            "flat_equal_carbon",
+            "all_urgent"
+          ],
+          "policies": [
+            "adaptive_immediate",
+            "adaptive_flexible"
+          ],
+          "seed_count": 1
+        },
+        {
+          "name": "stress",
+          "scenarios": [
+            "harder_requests",
+            "poor_information",
+            "carbon_error",
+            "burst"
+          ],
+          "policies": [
+            "fixed_B",
+            "adaptive_immediate",
+            "adaptive_flexible"
+          ],
+          "seed_count": 1
+        }
+      ]
+    }
+  }
+}

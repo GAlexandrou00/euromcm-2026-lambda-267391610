@@ -1,0 +1,7 @@
+| Change | Mean saving (%) | Day range (%) | Quality change (pp) |
+|---|---|---|---|
+| Fixed Bravo to Immediate | 23.88 | 22.80 to 25.31 | +4.592 |
+| Immediate to Site-aware | 25.65 | 25.12 to 25.95 | -0.036 |
+| Site-aware to Flexible | 3.95 | 3.50 to 4.62 | +0.004 |
+
+: Paired five-day emission savings and service changes. Saving = 100(1 - proposed/baseline); ranges span daily minima and maxima. {#tbl-paired}

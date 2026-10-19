@@ -1,0 +1,7 @@
+| Change | Mean extra demand (%) | Day range (%) |
+|---|---|---|
+| Fixed Bravo to Immediate | 31.39 | 29.53 to 33.88 |
+| Fixed Bravo to Flexible | 83.98 | 81.37 to 86.66 |
+| Site-aware to Flexible | 4.12 | 3.63 to 4.85 |
+
+: Break-even demand growth with fixed emissions per arrival. Means and ranges use five daily thresholds. {#tbl-rebound}

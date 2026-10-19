@@ -1,0 +1,6 @@
+| Case | Checked | False acceptance (%) | False rejection (%) | Bad among passed (%) |
+|---|---|---|---|---|
+| Baseline | 5654 | 30.42 | 9.93 | 3.04 |
+| Poor information | 6358 | 63.01 | 31.92 | 8.56 |
+
+: Immediate's checking errors. False acceptance divides by unacceptable checked responses; false rejection by acceptable checked responses. Bad among passed divides by passed responses. {#tbl-checker-shift}

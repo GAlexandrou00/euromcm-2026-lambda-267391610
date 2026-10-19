@@ -1,0 +1,8 @@
+| Policy | Additional effort (%) | Second attempt (%) | 95th percentile (s) |
+|---|---|---|---|
+| Fixed Bravo | 0.00 | 0.00 | 8.79 |
+| Immediate | 32.74 | 13.23 | 14.89 |
+| Site-aware | 32.67 | 13.08 | 23.45 |
+| Flexible | 32.67 | 13.10 | 6946.04 |
+
+: Five-day baseline means. Effort percentages use generated responses; retry percentages use requests. The final column averages daily 95th percentiles. {#tbl-effort}

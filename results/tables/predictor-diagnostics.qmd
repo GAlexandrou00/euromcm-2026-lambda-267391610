@@ -1,0 +1,8 @@
+| Action | Held-out outcomes | Brier loss |
+|---|---|---|
+| Alfa standard | 1000 | 0.12763 |
+| Alfa additional | 1000 | 0.08431 |
+| Bravo standard | 1000 | 0.07761 |
+| Bravo additional | 1000 | 0.04166 |
+
+: Before-answer prediction errors on 1,000 validation outcomes per model/effort choice. {#tbl-predictor}

@@ -1,0 +1,7 @@
+| Policy | Site X (%) | Site Y (%) | Site Z (%) | Deferrable wait (s) |
+|---|---|---|---|---|
+| Immediate | 55.00 | 40.70 | 4.29 | 0.00 |
+| Site-aware | 26.88 | 73.12 | 0.00 | 3.40 |
+| Flexible | 25.35 | 74.55 | 0.10 | 2690.92 |
+
+: Five-day means. Site shares count generation attempts; waiting sums across attempts per two-hour-deadline request, excluding communication and processing. {#tbl-allocation}

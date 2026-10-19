@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "source_manifests_sha256": {
+    "results/runs/final/main": "581f4bc76103b19a61b7fb43b66485395ef71940132afcc2908cfe85ccdc7700",
+    "results/runs/final/stress": "47821d9b4a2ed9d1ef166a0b0dd9bc5072f46468f5b78e5b6437beb162b42f27"
+  },
+  "analysis_source_sha256": "6d426c16f7cf991c9f033944206a9ab313fa95f4fd87778dc252cab2316b833f",
+  "conventions": {
+    "differences": "proposed minus baseline",
+    "aggregation": "unweighted arithmetic mean of paired days; min-max is not a confidence interval",
+    "waiting": "sum of capacity/deliberate waits over all executed attempts per arriving request"
+  },
+  "files": {
+    "paired_daily.csv": "96c09d0f7775bda7c7f7e650ee7cdc61143b359998648605580c1f2ba9e60f7f",
+    "daily_metrics.csv": "7709b8acca4163b0d293f73dfc9713fa012b3472a8945ddbc9c77e15c9b69033",
+    "task_summary.csv": "1c219a68256de9d11eeb561674c3d4602de3bb5ffdbf7c3accb476561c7b7408",
+    "allocation.csv": "838f52174bc1f446f2b7d68e39e87f9995289e4ad791c9a111d93cf2046d4825",
+    "waiting.csv": "503e30d45f0b35b4b109c442ab11763e6f5a1f7543697b3edb1f51065612ea07",
+    "paired_summary.csv": "b878bece638bfb59250517b0c26d423d1f3ab0503838497ad8976a2a7f3e1d38",
+    "routed_checker_errors.csv": "cd3d9309a411f0aea4d64c3fc65ada93baf40a43567b95195fd1b7070247e102",
+    "claims-and-limitations.md": "cff508c9555ed2658c629012f81ec9d755b6145fee59960e5501dcb000845833",
+    "demand_growth.csv": "90074f771268bd1d46cc0a49e4a2ea82af78ad22a03dd6af05a120d786a9c1fc",
+    "rebound.csv": "c5da598cd2b507f45a66126f041c4721891eaede19454e1eaefaab44cbfcdfa5",
+    "task_daily_metrics.csv": "89d34f112cc8d2b5930b3b9d54cfb37b1b8eb42c9ffe49383a7cb095e4375804",
+    "policy_summary.csv": "83df19f0300ca5165fe78c6ca348247ff6ae23cd84878061003bc7bea93d0254"
+  }
+}

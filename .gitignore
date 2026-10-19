@@ -1,0 +1,31 @@
+# We exclude regenerable simulation inputs and detailed run logs.
+/data/processed/generated/
+/results/runs/
+
+# We exclude python environment and bytecode.
+.venv/
+__pycache__/
+*.py[cod]
+
+# We exclude local secrets and macOS metadata.
+.env
+.env.*
+!.env.example
+.DS_Store
+
+# We exclude temporary files and LaTeX build artifacts.
+/tmp/
+*.tmp
+*.bak
+*~
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+/report/main.tex
+
+# We exclude quarto rendering cache.
+.quarto/

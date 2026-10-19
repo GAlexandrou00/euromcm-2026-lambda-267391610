@@ -1,0 +1,9 @@
+| Stage | Saved evidence |
+|---|---|
+| Request information | reasoning; workload size 1.251; difficulty estimate 0.845; time limit 30 s |
+| Predicted success chances | Alfa-standard 0.641; Alfa-additional 0.749; Bravo-standard 0.872; Bravo-additional 0.942 |
+| Attempt 1 | Bravo-standard at Site Y; estimated chance after checking 0.0524; check fails |
+| Attempt 2 | Bravo-additional at Site X; estimated chance after checking 0.9953; check passes |
+| Recorded final result | accepted; simulated acceptability true; response time 22.796 s; work 11.285; active electricity 0.626 Wh; emissions 73.018 mgCO2 |
+
+: Recorded two-attempt request under Immediate, selected without filtering for success. Costs include all searches, generated responses and checks. {#tbl-worked}

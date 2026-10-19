@@ -1,0 +1,10 @@
+| Policy | Acceptable on time (%) | Work/request | Mean time (s) | mgCO2/request |
+|---|---|---|---|---|
+| Fixed Alfa | 81.90 | 1.003 | 2.08 | 5.413 |
+| Fixed Bravo | 91.36 | 3.006 | 6.10 | 18.497 |
+| Mixture | 86.81 | 1.993 | 4.07 | 11.204 |
+| Immediate | 95.95 | 2.443 | 5.01 | 14.079 |
+| Site-aware | 95.92 | 2.436 | 8.09 | 10.468 |
+| Flexible | 95.92 | 2.437 | 1354.33 | 10.054 |
+
+: Five-day baseline results. Work/request pools total work over total arrivals; other columns average daily metrics. Response times use returned responses. {#tbl-main}

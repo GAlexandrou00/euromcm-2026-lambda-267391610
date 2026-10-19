@@ -1,0 +1,569 @@
+---
+output-file: 267391610.pdf
+format:
+  pdf:
+    documentclass: article
+    pdf-engine: xelatex
+    fontsize: 12pt
+    papersize: a4
+    geometry: margin=25mm
+    toc: false
+    number-sections: true
+    colorlinks: false
+    keep-tex: false
+    fig-pos: H
+    include-in-header:
+      - text: |
+          \usepackage{fancyhdr}
+          \usepackage{caption}
+          \usepackage{float}
+          \usepackage{needspace}
+          \usepackage{colortbl}
+          \definecolor{TableStripe}{RGB}{242,246,249}
+          \newcommand{\TeamNumber}{267391610}
+          \pagestyle{fancy}
+          \fancyhf{}
+          \fancyhead[L]{\normalsize Team \TeamNumber}
+          \fancyhead[R]{\normalsize Page \thepage}
+          \setlength{\headheight}{16pt}
+          \fancypagestyle{plain}{%
+            \fancyhf{}
+            \fancyhead[L]{\normalsize Team \TeamNumber}
+            \fancyhead[R]{\normalsize Page \thepage}
+          }
+          \fancypagestyle{summarysheet}{%
+            \fancyhf{}
+            \fancyhead[R]{\normalsize Page \thepage}
+            \renewcommand{\headrulewidth}{0pt}
+          }
+          \newcommand{\SummarySheetHeader}{%
+            \thispagestyle{summarysheet}%
+            \vspace*{-10mm}%
+            \begingroup
+            \setlength{\tabcolsep}{0pt}%
+            \noindent\begin{tabular}{@{}*{3}{>{\centering\arraybackslash}p{0.3333\linewidth}}@{}}
+              {\bfseries Problem Chosen} & {\large\bfseries 2026 EuroMCM} & {\bfseries Team Control Number} \\[4pt]
+              {\LARGE\(\lambda\)} & {\large\bfseries Summary Sheet} & {\Large\mdseries\TeamNumber} \\
+            \end{tabular}\par
+            \vspace{5pt}\hrule height 0.4pt
+            \endgroup
+            \vspace{8pt}%
+          }
+          \captionsetup{font=normalsize,labelfont=bf}
+references: [{"DOI": "10.48550/arXiv.2406.18665", "URL": "https://arxiv.org/abs/2406.18665", "author": [{"family": "Ong", "given": "Isaac"}, {"family": "Almahairi", "given": "Amjad"}, {"family": "Wu", "given": "Vincent"}, {"family": "Chiang", "given": "Wei-Lin"}, {"family": "Wu", "given": "Tianhao"}, {"family": "Gonzalez", "given": "Joseph E."}, {"family": "Kadous", "given": "M Waleed"}, {"family": "Stoica", "given": "Ion"}], "id": "ong2024", "issued": {"date-parts": [[2024]]}, "title": "RouteLLM: Learning to route LLMs with preference data", "title-short": "RouteLLM", "type": ""}, {"DOI": "10.48550/arXiv.2305.05176", "URL": "https://arxiv.org/abs/2305.05176", "author": [{"family": "Chen", "given": "Lingjiao"}, {"family": "Zaharia", "given": "Matei"}, {"family": "Zou", "given": "James"}], "id": "chen2023", "issued": {"date-parts": [[2023]]}, "title": "FrugalGPT: How to use large language models while reducing cost and improving performance", "title-short": "FrugalGPT", "type": ""}, {"DOI": "10.1175/1520-0493(1950)078<0001:VOFEIT>2.0.CO;2", "author": [{"family": "Brier", "given": "Glenn W."}], "container-title": "Monthly Weather Review", "id": "brier1950", "issue": "1", "issued": {"date-parts": [[1950]]}, "page": "1-3", "title": "Verification of forecasts expressed in terms of probability", "type": "article-journal", "volume": "78"}, {"URL": "https://scikit-learn.org/1.9/modules/generated/sklearn.metrics.brier_score_loss.html", "accessed": {"date-parts": [[2026, 10, 17]]}, "author": [{"literal": "scikit-learn developers"}], "id": "sklearnbrier", "title": "<span class=\"nocase\">brier_score_loss</span>: Scikit-learn 1.9.1 documentation", "title-short": "brier_score_loss", "type": "book"}, {"URL": "https://jmlr.org/papers/v12/pedregosa11a.html", "author": [{"family": "Pedregosa", "given": "Fabian"}, {"family": "Varoquaux", "given": "Gaël"}, {"family": "Gramfort", "given": "Alexandre"}, {"family": "Michel", "given": "Vincent"}, {"family": "Thirion", "given": "Bertrand"}, {"family": "Grisel", "given": "Olivier"}, {"family": "Blondel", "given": "Mathieu"}, {"family": "Prettenhofer", "given": "Peter"}, {"family": "Weiss", "given": "Ron"}, {"family": "Dubourg", "given": "Vincent"}, {"family": "Vanderplas", "given": "Jake"}, {"family": "Passos", "given": "Alexandre"}, {"family": "Cournapeau", "given": "David"}, {"family": "Brucher", "given": "Matthieu"}, {"family": "Perrot", "given": "Matthieu"}, {"family": "Duchesnay", "given": "Édouard"}], "container-title": "Journal of Machine Learning Research", "id": "pedregosa2011", "issued": {"date-parts": [[2011]]}, "page": "2825-2830", "title": "Scikit-learn: Machine learning in Python", "title-short": "Scikit-learn", "type": "article-journal", "volume": "12"}, {"DOI": "10.1038/s41586-020-2649-2", "author": [{"family": "Harris", "given": "Charles R."}, {"family": "Millman", "given": "K. Jarrod"}, {"dropping-particle": "van der", "family": "Walt", "given": "Stéfan J."}, {"family": "Gommers", "given": "Ralf"}, {"family": "Virtanen", "given": "Pauli"}, {"family": "Cournapeau", "given": "David"}, {"family": "Wieser", "given": "Eric"}, {"family": "Taylor", "given": "Julian"}, {"family": "Berg", "given": "Sebastian"}, {"family": "Smith", "given": "Nathaniel J."}, {"family": "Kern", "given": "Robert"}, {"family": "Picus", "given": "Matti"}, {"family": "Hoyer", "given": "Stephan"}, {"dropping-particle": "van", "family": "Kerkwijk", "given": "Marten H."}, {"family": "Brett", "given": "Matthew"}, {"family": "Haldane", "given": "Allan"}, {"family": "Fernández del Río", "given": "Jaime"}, {"family": "Wiebe", "given": "Mark"}, {"family": "Peterson", "given": "Pearu"}, {"family": "Gérard-Marchant", "given": "Pierre"}, {"family": "Sheppard", "given": "Kevin"}, {"family": "Reddy", "given": "Tyler"}, {"family": "Weckesser", "given": "Warren"}, {"family": "Abbasi", "given": "Hameer"}, {"family": "Gohlke", "given": "Christoph"}, {"family": "Oliphant", "given": "Travis E."}], "container-title": "Nature", "id": "harris2020", "issue": "7825", "issued": {"date-parts": [[2020]]}, "page": "357-362", "title": "Array programming with NumPy", "type": "article-journal", "volume": "585"}, {"DOI": "10.1109/MCSE.2007.55", "author": [{"family": "Hunter", "given": "John D."}], "container-title": "Computing in Science & Engineering", "id": "hunter2007", "issue": "3", "issued": {"date-parts": [[2007]]}, "page": "90-95", "title": "Matplotlib: A 2D graphics environment", "title-short": "Matplotlib", "type": "article-journal", "volume": "9"}, {"DOI": "10.48550/arXiv.2306.05685", "URL": "https://arxiv.org/abs/2306.05685", "author": [{"family": "Zheng", "given": "Lianmin"}, {"family": "Chiang", "given": "Wei-Lin"}, {"family": "Sheng", "given": "Ying"}, {"family": "Zhuang", "given": "Siyuan"}, {"family": "Wu", "given": "Zhanghao"}, {"family": "Zhuang", "given": "Yonghao"}, {"family": "Lin", "given": "Zi"}, {"family": "Li", "given": "Zhuohan"}, {"family": "Li", "given": "Dacheng"}, {"family": "Xing", "given": "Eric P."}, {"family": "Zhang", "given": "Hao"}, {"family": "Gonzalez", "given": "Joseph E."}, {"family": "Stoica", "given": "Ion"}], "id": "zheng2023", "issued": {"date-parts": [[2023]]}, "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena", "type": ""}]
+filters:
+  - table-layout.lua
+execute:
+  echo: false
+  warning: false
+  message: false
+  cache: false
+  freeze: false
+lang: en
+---
+
+```{=latex}
+\input{../results/tables/report-values.tex}
+```
+
+```{=latex}
+\SummarySheetHeader
+```
+
+```{=latex}
+\begingroup
+\setlength{\parskip}{0pt}
+\centering
+{\large\bfseries The Switching Point: Developing an Intelligent AI Routing Strategy\par}
+\vspace{4pt}
+{\normalsize\bfseries Summary\par}
+\endgroup
+\vspace{2pt}
+```
+
+```{=latex}
+\begingroup
+\raggedright
+\setlength{\parskip}{2pt}
+\setlength{\parindent}{0pt}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+```
+
+**Purpose.** SWITCH's routing strategy chooses the model, effort, processing site and start time for each request, balancing acceptable service, computational work, response time, electricity use and emissions.
+
+**Method.** The router minimises predicted emissions within deadlines, work budgets and server capacity, targeting at least 85\% predicted acceptability. If the target cannot be met, it chooses the feasible option most likely to be acceptable. An imperfect checker can prompt one further attempt with higher predicted quality. All routing, generation and checking costs count, including unsuccessful attempts.
+
+**Study design.** The simulation uses hypothetical models Alfa and Bravo with standard or additional effort across three sites. Predictors use 4,000 training and 1,000 validation requests, separate from evaluation. Six strategies share five baseline days, with sixteen control and stress runs. Hidden labels represent acceptability without generating response text. Savings average daily percentage reductions against each stated comparator.
+
+**Main result.** Immediate keeps the earliest completion across sites for each model/effort choice. Against Fixed Bravo, which always uses Bravo at standard effort, acceptable responses by the deadline rise from \BQuality{}\% to \ImmediateQuality{}\% of all requests, and emissions fall by \ImmediateSaving{}\%. Mean response time falls from \BSeconds{} to \ImmediateSeconds{} seconds. The daily 95th percentile, the time exceeded by about one response in twenty, rises from \BPninetyfive{} to \ImmediatePninetyfive{} seconds on average.
+
+**Choosing a strategy.** Site-aware compares cleaner locations and offers the preferred baseline balance for high quality with short mean response times. It reduces emissions by \SiteSaving{}\% relative to Immediate, with 95.92\% acceptable responses on time, a mean response time of \SiteSeconds{} seconds and an average daily 95th percentile of 23.45 seconds. Flexible adds deliberate waiting, reducing emissions by \WaitSaving{}\% relative to Site-aware but raising mean response time to \FlexibleMinutes{} minutes. Fixed Alfa and Mixture use less work and electricity, but deliver fewer acceptable responses on time.
+
+**Limits.** Extra routing electricity can erase emissions savings. Equal carbon intensities remove the emissions benefit of waiting. Harder tasks can reverse Immediate's emissions advantage over Fixed Bravo, and unreliable information weakens its quality advantage. Under Immediate, open-ended tasks receive worse service than routine tasks. The five daily break-even demand-growth thresholds for Immediate versus Fixed Bravo average 31.39\%, assuming fixed emissions per request; they do not forecast demand. Total emissions can rise despite lower emissions per request. Site-aware was not tested under stress.
+
+**Recommendation.** Pilot adaptive model and effort selection and cleaner processing locations. Measure task quality, checker errors and costs, hardware electricity use and carbon forecast accuracy. Monitor service by category and total demand. Long waits need user acceptance and sufficient emissions savings. Emissions cover only active generation, routing and checking electricity, excluding idle electricity, cooling, communication and hardware manufacture. Real carbon savings need measurement.
+
+```{=latex}
+\par
+\endgroup
+```
+
+\newpage
+\tableofcontents
+\newpage
+
+# Introduction
+
+## Problem and objectives
+
+Using the same AI capability for every user request can spend unnecessary resources on easier work or provide insufficient capability for harder work. SWITCH therefore needs an allocation rule that considers service requirements alongside computational resources, response time and electricity-related emissions.
+
+The study investigates how to estimate response quality before a correct answer is available, select model and effort, adapt processing location and timing, and assess failures under harder requests, unreliable predictions and growing demand. The purpose is to evaluate these decisions and their trade-offs within a reproducible experiment.
+
+## Proposed approach
+
+The proposed system must choose a sufficiently capable AI model before seeing its response, so it uses predicted performance to select model and effort based on the request. The study separates the initial model/effort decision, location and timing decisions, response assessment, acceptance, and evaluation of the system using the recorded outcomes. The project delivers a transparent routing strategy for allocating requests to different models, effort levels, locations, and processing times under specific constraints and examines the benefits and limitations under hypothetical conditions.
+
+![Routing workflow with at most one further attempt.](../results/figures/workflow.png){#fig-workflow width=6.2in}
+
+## Scope and contribution
+
+Models Alfa and Bravo are hypothetical AI models. Hypothetical data were simulated to test the strategy (request arrivals, task categories, workload sizes, hidden difficulty and noisy difficulty signals, urgency and deadlines, model capabilities and effort gains, quality outcomes, checking scores, computational-work and power profiles, processing durations, site capacities and model eligibility, communication delays, carbon intensities and forecasts, random mixture choices, and stress scenarios).
+
+RouteLLM studies how a learned router can choose between AI models [@ong2024]. FrugalGPT studies using models in stages [@chen2023]. These ideas motivate the proposed model selection and the option of one further attempt.
+
+# Study setup, assumptions and simulation data
+
+## Consequential assumptions
+
+The simulation takes into account that model performance varies by task category, response checking can make mistakes, server capacity is finite, and electricity carbon intensity varies by location and time.
+
+| Assumption | Consequence for the model |
+|---|---|
+| Response checking is informative and inexpensive. | Benefits depend on the assumed checking accuracy and cost. |
+| Additional effort raises expected success. | The gain is assumed; in reality, additional effort might not always improve response quality. |
+| Outcomes are independent once task category and difficulty are fixed. | In reality, shared weaknesses between models could reduce the benefit of another attempt. |
+| Response-generation times are known in advance. | Unexpected delays during generation are not tested. |
+| Sites preserve answer quality. | Differences in response quality between sites are not tested. |
+| Only electricity used for response generation, routing and response checking is counted. | Electricity used for cooling and communication, and emissions from hardware manufacture, are excluded. |
+
+## Generating requests, outcomes and resource profiles
+
+### Generating requests
+
+In our simulation, about 5,000 requests arrive per day on average, with a Poisson-distributed count and arrival times sampled uniformly between 08:00 and 16:00. Expected category proportions are 40% routine, 30% reasoning and 30% open-ended. For request $i$, let $k_i$ denote its category, $s_i$ its workload size and $d_i$ its hidden difficulty. Workload size is sampled uniformly from $[0.5,1.5]$ and hidden difficulty from $[0,1]$. Half of requests receive a 30-second deadline allowance and half receive two hours, independently of category. An action $a=(m,e)$ combines a model ($m$) and effort level ($e$). The observed difficulty signal ($z_i$) adds noise ($\epsilon_i$) to hidden difficulty and clips the result to $[0,1]$:
+
+$$
+z_i=\operatorname{clip}(d_i+\epsilon_i,0,1),\qquad \epsilon_i\sim N(0,0.15^2).
+$$
+
+### Generating potential response outcomes
+
+The simulator first generates whether a response is acceptable in the simulation, then a checking score that allows the router to estimate its acceptability. This estimate can be wrong.
+
+**Response acceptability:** For each user request and model/effort combination, the simulator calculates a hidden probability of an acceptable response ($p^*_{ia}$) using the model's task capability ($\alpha_{m,k_i}$), request difficulty ($d_i$) and effort gain ($\gamma_e$). Higher difficulty reduces this probability, while additional effort increases it. An acceptability outcome ($Y_{ia}$) is then drawn: 1 means the simulated response is acceptable and 0 means it is unacceptable.
+
+$$
+p^*_{ia}=\frac{1}{1+\exp[-(\alpha_{m,k_i}-3d_i+\gamma_e)]},\qquad
+Y_{ia}\sim\operatorname{Bernoulli}(p^*_{ia}).
+$$
+
+The table gives assumed model/task capability coefficients ($\alpha$). A higher coefficient increases the probability of an acceptable response with difficulty and effort fixed. Standard effort has gain $\gamma=0$ and additional effort $\gamma=0.7$.
+
+| Model | Routine $\alpha$ | Reasoning $\alpha$ | Open-ended $\alpha$ |
+|---|---:|---:|---:|
+| Alfa | 4.5 | 3.0 | 2.4 |
+| Bravo | 4.0 | 4.5 | 4.0 |
+
+Outcomes are drawn independently across model/effort combinations once task category and hidden difficulty are fixed. Real models can share weaknesses, so another attempt may help less than this simulation suggests.
+
+**Checking scores:** The simulator draws a score from Beta(4,2) for an acceptable response and Beta(2,4) for an unacceptable response. Acceptable responses tend to receive higher scores, but the distributions overlap, so checking can wrongly accept or reject a response. The router sees the score only after executing and checking the response.
+
+Each model/effort combination's outcome and checking score are generated once per request and reused across routing strategies. The acceptability outcomes ($Y_{ia}$) and their generating probabilities ($p^*_{ia}$) remain hidden from the router.
+
+### Resource and site profiles
+
+The table gives the assumed work, duration and power of each operation. Response-generation work and duration scale with workload size ($s_i$); routing and checking costs are fixed per operation. Electricity use equals power multiplied by duration. Work units enforce the request's computational budget. Generation durations exclude waiting, communication, routing and checking. Routing, including prediction and selection, and response checking take place at Site X using separate computing resources with sufficient capacity to avoid queues.
+
+| Operation | Work units | Duration (s) | Power (W) | Electricity (J) |
+|---|---:|---:|---:|---:|
+| Alfa-standard | $s_i$ | $2s_i$ | 100 | $200s_i$ |
+| Alfa-additional | $2s_i$ | $4s_i$ | 100 | $400s_i$ |
+| Bravo-standard | $3s_i$ | $6s_i$ | 100 | $600s_i$ |
+| Bravo-additional | $6s_i$ | $12s_i$ | 100 | $1200s_i$ |
+| Routing, including prediction and selection | 0.001 | 0.01 | 5 | 0.05 |
+| Response checking | 0.01 | 0.05 | 5 | 0.25 |
+
+```{=latex}
+\Needspace{18\baselineskip}
+```
+
+A server handles one response-generation job at a time. All sites support all model/effort combinations, and response quality is the same across sites. Communication delay is split equally before and after generation. Electricity carbon intensity measures emissions per kWh. Site Y follows $c_Y(t)=250+200\cos(2\pi t/86400)$, where $c_Y(t)$ is its intensity in gCO$_2$/kWh and $t$ is seconds since midnight. The formula is evaluated at the start of each 15-minute interval and held constant within it. Baseline forecasts match the simulated carbon intensities. Updated observations correct only the current interval; forecasts for future intervals remain unchanged and can be inaccurate in stress scenarios.
+
+| Site | Servers | Round-trip communication delay | Electricity carbon intensity |
+|---|---:|---:|---|
+| X | 1 | 0.05 seconds | Constant 100 gCO$_2$/kWh |
+| Y | 2 | 0.10 seconds | 50 to 450 gCO$_2$/kWh |
+| Z | 3 | 0.15 seconds | Constant 350 gCO$_2$/kWh |
+
+## Training, validation and evaluation data
+
+First, the router predicts whether each model/effort combination is likely to produce an acceptable response. After the response is generated, the checker assesses it. The simulation generates 5,000 historical requests, of which 4,000 train the predictors and checker. The remaining 1,000 requests are used to evaluate prediction accuracy on requests excluded from training. All four model/effort predictors use the same training requests, with each fitted to its combination's acceptability outcomes.
+
+Six routing strategies are compared: three simpler alternatives (Fixed Alfa, Fixed Bravo and Mixture) and three versions of the proposed system (Immediate, Site-aware and Flexible). Site-aware is the recommended version under the baseline conditions; Immediate and Flexible show the trade-offs of different location and timing decisions. All six are evaluated on the same five simulated daily workloads, giving 30 runs. Future arrivals, unrevealed disruptions, true success probabilities and checking scores for unexecuted actions remain hidden from the router. The true acceptability outcomes of evaluation requests are used only to evaluate the routing strategies.
+
+# Measuring and estimating service quality
+
+This section defines response acceptability, explains the before-answer predictors and response checker, evaluates their predictions, and defines the measures used to compare routing strategies.
+
+## Acceptance criteria and quality without answer keys
+
+The acceptance criteria depend on the task. Routine tasks require correct fields or labels in the requested structure; reasoning tasks require a correct conclusion supported by sufficient reasoning. Open-ended responses must be relevant, complete, follow instructions and contain no significant unsupported claims. The simulated label ($Y_{ia}$) represents acceptability under these criteria. For open-ended tasks, several different responses may be acceptable.
+
+In deployment without an answer key, quality could be assessed using task-specific criteria, checks that the response follows the required format and instructions, supporting sources, and independent reviews of a sample of responses. Agreement between models or a model's confidence in its own answer is not enough to establish quality: LLM judges may favour responses based on their order, length or similarity to their own responses [@zheng2023]. For request $i$, let $x_i$ contain the observed difficulty signal, workload size and task indicators, and let $\widehat p_a(x_i)$ be the predicted probability that action $a$ produces an acceptable response. For that model/effort choice, $1-\widehat p_a(x_i)$ serves as an operational measure of difficulty: its predicted failure risk, distinct from the observed difficulty signal. The simulation allows for uncertainty in both the difficulty signal and the checking score. Their reliability would need to be tested on real tasks before use.
+
+## Predicting acceptability before and after a response
+
+Quality estimates guide two decisions: which model and effort level to use before answering, and whether to accept the response afterwards. The method has three stages.
+
+**1. Predict quality before answering.**
+
+- **Model:** Fit a separate logistic regression to historical examples for each of the four model/effort choices.
+- **Inputs:** The input vector $x$ contains the request's difficulty signal $z$, workload size $s$, and task indicators $\mathbf1_{\rm reasoning}$ and $\mathbf1_{\rm open}$. Each indicator equals 1 for its named category and 0 otherwise; both are 0 for routine tasks.
+- **Prediction:** Combine the inputs using fitted weights, then convert the result into an acceptance probability. With standardised inputs $\widetilde x$, fitted intercept $\beta_{a0}$ and coefficient vector $\beta_a$,
+
+$$
+\widehat p_a(x)=\frac{1}{1+\exp[-(\beta_{a0}+\beta_a^\top\widetilde x)]},\qquad
+x=(z,s,\mathbf1_{\rm reasoning},\mathbf1_{\rm open}).
+$$
+
+- **Scaling and information limits:** Standardise inputs using training-set means and population standard deviations; constant features are centred and use a divisor of one. Use only information available before answering, excluding hidden difficulty, the probabilities used to generate outcomes and the later checking score.
+
+- **Fitting:** Use scikit-learn 1.9.1 [@pedregosa2011] with the lbfgs solver, an L2 penalty with $C=1$, an intercept, no class weighting, convergence tolerance $10^{-4}$ and at most 1,000 iterations.
+- **Training and validation:** Use the historical split described in section 2.3. Keep fitted coefficients and scaling fixed during validation and evaluation.
+
+**2. Check quality after answering.**
+
+- **New evidence:** Once a response has been generated and checked, its checking score provides further evidence about quality. A single logistic regression shared across all four choices combines this score with request and action information to estimate the probability that the response is acceptable ($q_{\rm post}$).
+- **Checker inputs:** Use 17 features: the four request features, three action indicators (with Alfa-standard as the reference), nine interactions that allow difficulty and task effects to vary by action, and the logit of the checking score.
+
+- **Score transformation:** Clip the checking score to $[10^{-6},1-10^{-6}]$, denote the clipped value by $\rho$, and use $\operatorname{logit}(\rho)=\ln(\rho/(1-\rho))$ as a checker input.
+
+- **Training rows:** Each of the 4,000 training requests contributes one example per model/effort choice, giving $4{,}000\times4=16{,}000$ rows. Each row contains the 17 inputs and the response's acceptability label.
+- **Scaling and fitting:** Standardise the 17 inputs across the checker's training rows using the same scaling convention and logistic-regression settings as the before-answer predictors.
+
+**3. Test both stages on the validation set.**
+
+- **Probability accuracy:** Let $\widehat p$ be a predicted acceptance probability and $Y$ the outcome, with 1 indicating an acceptable response and 0 an unacceptable response. Calculate the Brier score as the mean $(\widehat p-Y)^2$; lower values indicate smaller prediction errors [@brier1950; @sklearnbrier].
+- **Calibration:** Compare predicted probabilities with observed acceptance rates. For example, approximately 80\% of responses given an 80\% acceptance probability should meet the criteria. Group predictions into ten equal-width probability bins; omit empty bins and include a probability of one in the final bin.
+- **Checking errors:** Measure how often the checker accepts an unacceptable response or rejects an acceptable one at the chosen threshold.
+
+**Results.**
+
+{{< include ../results/tables/predictor-diagnostics.qmd >}}
+
+The before-answer Brier scores range from 0.04166 to 0.12763 (@tbl-predictor). All four predictor fits converge in 7--9 iterations, while the checker converges in 23. Across 4,000 validation outcomes, the checker's Brier score is 0.05296. At the 0.85 threshold, it correctly accepts 3,213 acceptable responses and rejects 325 unacceptable responses, while falsely accepting 91 and falsely rejecting 371. False acceptance among unacceptable responses is $91/416=21.875\%$, and false rejection among acceptable responses is $371/3584=10.352\%$. Among all responses that pass checking, $91/3304=2.754\%$ are unacceptable.
+
+![Calibration on 1,000 validation requests. A: before-answer predictors (1,000 outcomes each). B: after-answer checker (4,000 outcomes). Points show nonempty probability bins; the dashed diagonal marks perfect agreement. Sparse bins can fluctuate.](../results/figures/historical-calibration.png){#fig-calibration width=6.2in}
+
+**What the results mean.** Passing a check provides evidence of quality, but errors remain. The 2.754\% rate is the proportion of passed responses that are unacceptable, while 21.875\% is the proportion of all unacceptable responses that pass checking. These rates answer different questions because they use different denominators. The four model/effort choices also have different outcome distributions, so Brier scores alone do not establish which routing policy performs best. In the following sections, we compare policies using final response quality, service and resource costs together. Checker error rates may change if the router selects a different mix of responses from those in the validation set.
+
+```{=latex}
+\Needspace{4\baselineskip}
+```
+
+## Resource and service accounting
+
+To compare policies consistently, we measure both their resource use and the service they provide. Total work ($W$), electricity use ($E$) and emissions ($G$) include every operation carried out. Operations are indexed by $j$ and carbon bins by $b$. For operation $j$, $u_j$ is its duration in seconds, $w_j$ its work, $P_j$ its active power in watts, $\ell_j$ its site and $\Delta t_{jb}$ its duration within bin $b$. We write carbon intensity at site $\ell$ during bin $b$ as $I_{\ell b}$, in gCO2/kWh. The totals are:
+
+$$
+W=\sum_j w_j,\qquad E=\frac{\sum_j P_ju_j}{3\,600\,000},\qquad
+G=\frac{\sum_{j,b}P_j\Delta t_{jb}I_{\ell_j b}}{3\,600\,000}.
+$$
+
+Work is measured in normalised units, electricity in kWh and emissions in gCO2. We include all routing, inference and checking costs for operations carried out, even when a request is not served successfully. Reservations set aside server capacity and part of the work budget, while energy is counted only when an operation runs. The router uses forecast carbon intensity to choose where and when to run; we calculate the resulting emissions using actual intensity. The totals cover active operations and exclude idle servers, cooling, network electricity, hardware manufacture and offline preparation or training. They therefore do not measure full lifecycle emissions or the effect of routing on emissions across the wider electricity system.
+
+Service is evaluated across all $N$ arriving requests. For request $i$, $R_i$ is 1 if a final response is returned, $A_i$ is 1 if that response is acceptable and $O_i$ is 1 if it arrives by the original deadline; otherwise, each indicator is 0. Coverage measures the proportion of requests receiving a response, while acceptable-on-time completion measures the proportion receiving an acceptable response within the deadline:
+
+$$
+\mathrm{coverage}=\frac{\sum_i R_i}{N},\qquad
+\mathrm{acceptable\ on\ time}=\frac{\sum_i A_iO_i}{N}.
+$$
+
+Conditional response quality is the proportion of returned responses that are acceptable. We report it alongside coverage so that unanswered requests are also accounted for. Response time is measured from arrival to final delivery, including waiting, communication, routing, inference, checking and recovery. Its mean, median and linearly interpolated 95th percentile use returned responses only. Unserved requests still contribute their costs and remain in measures based on all arrivals. Ratios with a zero denominator, and response-time statistics with no returned responses, are undefined. We evaluate the latest response, even if an earlier attempt was better. A response flagged by the system may still be acceptable according to the simulation's hidden label.
+
+Together, these measures show how changes in response quality relate to coverage, delay and resource use. A policy may return acceptable responses to only a small proportion of requests, or reduce emissions while increasing waiting times. We therefore consider coverage, acceptable-on-time completion, response time and total costs together when comparing policies.
+
+# Adaptive model and effort allocation
+
+The proposed router chooses a model and effort level for each request, then checks whether the generated answer should be accepted or another attempt made. This section presents the decision rule, illustrates it with a recorded request, and evaluates its service quality and resource costs against simpler strategies.
+
+## Choose the model and effort before answering
+
+For each arriving request, the predictors from section 3 estimate the chance of an acceptable answer from Alfa-standard, Alfa-additional, Bravo-standard and Bravo-additional. They use the request's category, estimated difficulty and workload size. These four predictions are calculated before any answer is generated and remain unchanged during the request.
+
+Routing chooses the model, effort, site and processing start. Before each routing calculation, the remaining time and work must cover the calculation itself. A server must have a free interval long enough for generation, and routing, waiting, communication, generation and checking must fit the original deadline and total 12-unit work budget. For each model and effort choice that fits, Immediate retains the site, server and start allowing checking to finish earliest. It therefore compares up to four options without deliberately waiting for cleaner electricity.
+
+The router chooses the option with the lowest predicted emissions among those with at least an 85\% predicted chance of success. This keeps the quality target ahead of emission savings. The comparison covers generation and checking at their respective sites and times:
+
+$$
+\text{Predicted emissions}=\text{generation emissions}+\text{checking emissions}.
+$$
+
+Predicted emissions combine operation durations, power use and forecast carbon intensities; checking takes place at Site X. The routing calculation's cost is already incurred and does not depend on which option is chosen, so it enters the final totals but not this comparison. The rule minimises the next attempt's predicted emissions, without estimating the cost of a possible further attempt.
+
+If no option reaches 85\%, the router uses the highest predicted success chance that fits the limits. It records the quality shortfall separately, even if the answer later passes checking. If nothing fits, an existing answer is returned with a warning, called a flag; a request without an answer is recorded as unserved. For choices meeting the quality target, emission ties favour earlier completion. Below the target, equal highest predictions favour earlier completion, then lower emissions. A fixed order resolves remaining ties. All routing calculations, generated answers and checks count towards the totals, including unsuccessful calculations and attempts.
+
+## Check the answer and decide whether to try again
+
+After generation, the checker from section 3 uses the request information, chosen model and effort, and newly revealed checking score to estimate whether the answer is acceptable. The router accepts the response when the checker estimates at least an 85\% chance that it is acceptable. The initial 85\% target guides model selection; this second cutoff assesses the generated answer. Both are study assumptions, and an imperfect checker can accept an unacceptable answer. The checking score becomes available only when the check finishes.
+
+If the first answer fails checking, another routing calculation is made whenever it fits the remaining time and work. A second attempt must use an unused model and effort choice with a higher stored success prediction. The same quality target, emissions rule and below-target fallback apply, within the original deadline and remaining budget. The router may switch models or increase effort. If no suitable choice fits, the first answer is flagged. After a second attempt, the latest answer is delivered: accepted if its check passes, otherwise flagged. The two-answer limit bounds repeated expenditure.
+
+A second attempt generates a fresh answer; it does not edit the first or retrain the predictors. Adaptation means choosing differently for different requests using the previously fitted models. As stated in section 2.2, simulated outcomes are independent once category and hidden difficulty are fixed. Shared mistakes between real models could reduce the benefit of another attempt.
+
+## Follow one request from start to finish
+
+In @tbl-worked, both Bravo choices meet the initial quality target, but Bravo-standard has lower predicted emissions and is selected first. Its answer fails checking. Bravo-additional then qualifies for a second attempt because its stored success prediction is higher, and its answer passes. The processing site can change because server availability is checked again. The two attempts finish within the original 30-second deadline and 12-unit budget.
+
+{{< include ../results/tables/worked-request.qmd >}}
+
+## Compare results with simpler strategies
+
+The six strategies below share requests, potential outcomes, servers, deadlines and work limits. Fixed Alfa, fixed Bravo and the Mixture use the earliest available processing choices across sites, without checking answers or applying a predicted-quality target. The three adaptive strategies use the selection and checking rules above, including at most one further attempt. All strategies pay routing costs. Section 5 examines the location and timing choices in more detail.
+
+| Strategy | How it processes requests |
+|---|---|
+| Fixed Alfa | Always uses Alfa-standard. |
+| Fixed Bravo | Always uses Bravo-standard. |
+| Mixture | Chooses Alfa-standard or Bravo-standard with equal probability. |
+| Immediate | Adapts model and effort; keeps the earliest completion across sites for each choice. |
+| Site-aware | Compares each site's earliest available execution and can choose a cleaner site that becomes free later. |
+| Flexible | Adds later processing times, allowing deliberate waits for cleaner electricity. |
+
+The acceptable-on-time percentage in @tbl-main counts requests receiving a truly acceptable simulated response by their deadline, whether or not the checker accepted it.
+
+{{< include ../results/tables/main-comparison.qmd >}}
+
+Immediate raises acceptable-on-time service from \BQuality{}\% to \ImmediateQuality{}\%, a gain of 4.59 percentage points. Work per request falls from 3.006 to 2.443 units and mean response time from \BSeconds{} to \ImmediateSeconds{} seconds. Emissions fall from 18.497 to 14.079 mgCO2 per request; averaging each day's percentage reduction gives \ImmediateSaving{}\%. Thus, under the baseline assumptions, higher service quality is achieved with lower average resource use than fixed Bravo, after counting routing, checking and repeated generation.
+
+These gains occur on all five simulated days: service improves by 4.20--5.01 percentage points, while emission savings range from 22.80\% to 25.31\%. These ranges describe the five constructed days; they do not establish performance under different assumptions, which section 6 examines.
+
+The lower-resource alternatives provide worse acceptable-on-time service. Fixed Alfa emits 5.413 mgCO2 per request, compared with Immediate's 14.079, but its acceptable-on-time rate is 81.90\% rather than 95.95\%. Mixture emits 11.204 mgCO2 per request and achieves 86.81\% acceptable-on-time service. @fig-tradeoff therefore supports a conditional choice: Immediate improves the quality--resource balance relative to Fixed Bravo, while the simpler alternatives remain relevant when lower resource use justifies lower service quality.
+
+![Acceptable-on-time service and emissions across five baseline days. Points show means, labels show service percentages, and bars span daily minima and maxima.](../results/figures/quality-resources.png){#fig-tradeoff width=6.2in}
+
+{{< include ../results/tables/effort-recovery.qmd >}}
+
+Immediate makes a second attempt for 13.23\% of requests, and 32.74\% of its generated answers use additional effort. Despite its lower mean response time, the average daily 95th percentile rises from \BPninetyfive{} to \ImmediatePninetyfive{} seconds. The gain in average speed therefore comes with a higher 95th-percentile response time. An application concerned with consistent waiting times could value this disadvantage more than the lower mean. The two-attempt limit bounds cost but does not remove the delay of trying again.
+
+The comparison evaluates model selection, checking and additional effort together; it does not establish how much each component contributes to the improvement.
+
+Site-aware is the study's preferred baseline balance when high service quality and responses within seconds are priorities. Compared with Fixed Bravo, it improves acceptable-on-time service and reduces work and emissions, while increasing mean response time by only 1.99 seconds. Section 5 examines its additional emissions savings over Immediate and the much longer waits under Flexible.
+
+# Operating conditions, location and timing
+
+The three adaptive strategies in section 4.4 use the same quality targets, work budget and checking rules. This section examines whether changing the processing site or waiting for cleaner electricity improves their balance of service quality, response time and emissions.
+
+## Apply server and timing constraints
+
+Each request must reserve a free server interval long enough to generate its answer. Reservations cannot overlap and remain binding for later requests, so higher demand can remove otherwise attractive choices. Jobs occupy their actual durations, rather than whole 15-minute carbon intervals. Communication and checking do not occupy those servers.
+
+When a site becomes unavailable, running jobs finish but unstarted reservations are cancelled. Their unused work allowances are released and rerouting is charged against the original deadline and budget. Future arrivals, disruptions and recovery times remain unknown. The study does not include a full-day outage experiment.
+
+Flexible also searches for free server time at or after future 15-minute carbon boundaries, within two hours of the routing decision. Generation, communication and checking must finish before the original deadline. Predicted emissions cover the full generation and checking intervals. Earlier reservations remain fixed. The router compares the site and start-time choices examined for one request at a time; it does not optimise the whole schedule. Changing processing choices can also change model/effort selection and second attempts, so the comparison covers these combined effects.
+
+## Results: choosing a site versus waiting
+
+@tbl-paired shows that Site-aware reduces emissions by \SiteSaving{}\% relative to Immediate, with savings of 25.12--25.95\% across the five days. Mean response time rises from \ImmediateSeconds{} to \SiteSeconds{} seconds, while acceptable-on-time service changes from \ImmediateQuality{}\% to 95.92\%. Thus, a substantial carbon reduction costs an extra 3.08 seconds on average and a 0.036-percentage-point service decrease. The average daily 95th percentile also rises from \ImmediatePninetyfive{} to 23.45 seconds (@tbl-effort), which matters when consistent waiting times are required.
+
+{{< include ../results/tables/paired-comparison.qmd >}}
+
+Flexible saves a further \WaitSaving{}\% relative to Site-aware, but mean response time increases from \SiteSeconds{} seconds to \FlexibleMinutes{} minutes. Acceptable-on-time service remains about 95.92\%; the additional waiting provides no material aggregate quality improvement in these runs. The objective minimises emissions within the deadline, with no separate waiting penalty, so even a small saving can justify a long delay. With prompt responses as an operating priority, the study favours Site-aware's compromise.
+
+{{< include ../results/tables/placement-allocation.qmd >}}
+
+Site Y's share of generation attempts rises from 40.70\% under Immediate to 73.12\% under Site-aware, then only to 74.55\% under Flexible (@tbl-allocation). The small final change in site share masks a large timing change. From Site-aware to Flexible, mean total waiting per request with a two-hour deadline rises from 3.40 seconds to 44.85 minutes, summing waits across its attempts. This group bears the long delays; the overall mean of \FlexibleMinutes{} minutes includes both deadline groups.
+
+![Assumed site carbon intensities (left) and baseline mean response times and emissions (right). Response time uses a logarithmic scale.](../results/figures/placement-tradeoff.png){#fig-placement width=6.2in}
+
+## When more complex routing stops paying off
+
+With equal carbon intensity at every site and time, Flexible and Immediate produce identical executions and outcomes: waiting offers no carbon benefit. With only 30-second deadlines, any remaining savings arise without long deferrals. Section 6.1 reports these controls.
+
+```{=latex}
+\Needspace{8\baselineskip}
+```
+
+More complex routing is worthwhile environmentally only if additional emissions beyond those already counted remain below the reported saving. If the saving is $\Delta g$ gCO2 per request, additional control energy ($J_{\rm extra}$, joules) at Site X's baseline intensity of 100 gCO2/kWh must satisfy:
+
+$$ J_{\rm extra}<\frac{3\,600\,000\,\Delta g}{100}. $$
+
+The five-day mean savings give break-even additional routing energy allowances of about 130 J per request for Site-aware over Immediate, but only 15 J for Flexible over Site-aware. These are allowances for costs beyond the simulation's accounting: all three strategies assume the same resource profile per routing calculation. Flexible's smaller additional saving is therefore more easily erased by extra routing costs. Unacceptable waits, limited cleaner-site capacity or inaccurate carbon forecasts could also change the preferred strategy.
+
+# Stress, service distribution and environmental claims
+
+## Stress tests with fixed predictors and decision rules
+
+We test how the policies respond when operating conditions or the quality of their information change. The predictors and decision rules remain unchanged across all six cases. The first two are controls; the remaining four introduce more difficult conditions:
+
+- **Equal carbon:** Set every site's carbon intensity to 250 gCO2/kWh at all times, removing any emissions benefit from location or timing.
+- **All urgent:** Give every request a 30-second deadline allowance, removing the opportunity for long deferrals.
+- **Harder tasks:** Draw hidden difficulty from Beta(5,2), making difficult requests more common.
+- **Poor information:** Make the difficulty signal less accurate by increasing its random noise (standard deviation 0.4). Give acceptable and unacceptable responses checking scores from the same distribution, Beta(3,3), so the scores no longer help tell them apart. Each model/effort combination keeps its original simulated acceptability outcome. However, poorer information can change which combination the router selects and whether it accepts the response, so delivered response quality can change.
+- **Carbon error:** Make Site Y's electricity follow its usual carbon-intensity pattern, but two hours later than forecast. The system updates the value for the current 15-minute period using actual conditions, but keeps its original predictions for later periods.
+- **Demand burst:** Increase the arrival rate to ten times its usual level between 12:00 and 12:15, then return to the usual rate.
+
+Where a scenario changes operating conditions or the information available to the router, the policies use the same baseline requests and potential outcomes. The burst retains the ordinary requests and adds an independent set of arrivals. We do not retrain the predictors, reveal future arrivals or correct forecasts using later information. The comparison therefore tests how the existing system handles these changes with the information available at the time.
+
+{{< include ../results/tables/stress-results.qmd >}}
+
+The results in @tbl-stress show four main effects:
+
+- **Harder tasks:** Service quality falls and adaptive routing requires more work. Immediate routing still provides better quality than fixed Bravo, but emits slightly more on this day.
+- **Poor information:** The quality advantage of adaptive routing becomes smaller, and the checker makes more errors. In @tbl-checker-shift, false acceptance rises from 30.42\% to 63.01\%, while the proportion of passed responses that are unacceptable rises from 3.04\% to 8.56\%.
+- **Carbon error:** Flexible routing still reduces emissions despite the two-hour forecast error. However, this does not mean it would work as well with other forecast errors.
+- **Demand burst:** The number of requests rises to 6,346, including 1,378 extra requests. Fixed Bravo and immediate routing cannot serve them all. Flexible routing serves every request by allowing longer waits and more choices of where and when to run, but total emissions are higher than with normal demand.
+
+{{< include ../results/tables/checker-shift.qmd >}}
+
+Each case covers one simulated day, so the results illustrate how particular changes affect the system. They do not provide confidence intervals or show how the policies would perform under every disturbance. Site-aware was not included in these stress runs, so its baseline recommendation has not been tested under these disturbances.
+
+```{=latex}
+\Needspace{4\baselineskip}
+```
+
+## Which requests receive worse service?
+
+![Acceptable-on-time service by task category. Labels and markers show five-day means; bars show daily minima and maxima, not confidence intervals.](../results/figures/task-service.png){#fig-groups width=6.2in}
+
+Immediate improves acceptable-on-time service for every task category compared with fixed Bravo on all five baseline days. Open-ended tasks still receive worse service: their mean rate is 94.40\%, compared with 97.34\% for routine tasks. Fixed Alfa reaches only \FixedAOpenQuality{}\% on open-ended tasks. Adaptive allocation therefore narrows the gap between task categories relative to Fixed Alfa, without removing it. These categories describe types of work rather than demographic groups, and errors may have different consequences across tasks. A deployment would need service requirements and monitoring for each category.
+
+{{< include ../results/tables/task-diagnostics.qmd >}}
+
+@tbl-task-diagnostics shows how this difference relates to response time and recovery. Under adaptive immediate, open-ended tasks take 7.38 seconds on average, compared with 2.59 seconds for routine tasks, and more often require a second attempt. Coverage is 100\% for every category on every baseline day, so the service gap here concerns response quality and timing rather than unanswered requests. Overall improvements should therefore be checked against the experience of each task category.
+
+## Rebound and growing total emissions
+
+Lower emissions per request do not necessarily mean lower total emissions if demand grows. To find the point at which additional demand uses up a saving, let $g_B$ and $g_P$ be baseline and proposed emissions per arrival, assuming comparable service, and let $N$ be the original number of arrivals. If these per-arrival averages stay fixed and demand grows by a fraction $r$, proposed total emissions become $N(1+r)g_P$. Equating this with baseline emissions gives the break-even growth fraction $r^*$:
+
+$$ N(1+r)g_P=Ng_B\quad\Longrightarrow\quad r^*=g_B/g_P-1,\qquad 0<g_P<g_B. $$
+
+The formula applies when $0<g_P<g_B$. If $g_P\geq g_B$, there is no initial per-arrival saving for growth to use up. If both are zero, the saving is zero; if $g_B>0$ and $g_P=0$, no finite growth reaches break-even under the fixed-average assumption. The threshold describes how much demand a saving could accommodate; it does not predict demand growth or its response to prices.
+
+```{=latex}
+\Needspace{12\baselineskip}
+```
+
+{{< include ../results/tables/rebound-results.qmd >}}
+
+@tbl-rebound gives the extra demand that would erase each saving if emissions per arrival stayed unchanged. For example, switching from Fixed Bravo to Immediate gives a mean break-even threshold of 31.39\% across the five days, with daily thresholds ranging from 29.53\% to 33.88\%. These calculations hold each day's emissions per arrival fixed. These thresholds must also be read alongside service quality and waiting time: a saving achieved through worse service or longer waits involves a service compromise.
+
+Compared with fixed Bravo, both immediate and flexible routing maintain or improve overall and every-category acceptable-on-time service on all five days. Immediate routing also reduces mean response time, while flexible routing increases it. Compared with site-aware routing, flexible routing maintains overall and every-category service on only \SiteServiceDays{} of five days and increases mean response time on every day. Its additional emissions saving therefore needs to be weighed against those service costs.
+
+The burst illustrates why total emissions also need to be tracked. Comparing baseline immediate routing with flexible routing under the burst, arrivals rise by \GrowthArrivals{}\% and emissions per arrival fall by \GrowthPerRequest{}\%, yet total emissions rise by \GrowthTotal{}\%. Acceptable-on-time service changes from 95.85\% to 95.38\%, and waiting increases. This comparison changes both policy and demand; it does not show that routing caused the extra demand. Higher load also changes queues, model choices and processing locations, so the fixed-average thresholds cannot predict these congestion effects.
+
+# Strengths, limitations and reproducibility
+
+## Strengths
+
+The system clearly states its selection rule, available information, quality requirements, deadlines and work budgets. It counts every routing search, check and attempt, including unsuccessful ones, and compares policies on the same simulated requests and potential outcomes.
+
+## Limitations and evidence needed for deployment
+
+**Limitations.** The benefits depend on the checker providing useful information at low cost and on additional effort improving expected quality. Processing times are assumed known, quality is unchanged across sites, and action outcomes are independent for a fixed task category and hidden difficulty. These assumptions limit how directly the findings apply to real systems. Emissions exclude idle electricity, cooling, networks and hardware manufacture, while simulated checking scores do not establish accuracy on real open-ended answers.
+
+**Evidence needed before deployment.** A pilot should therefore test these assumptions on representative tasks. It should assess before-answer inputs, checking errors and costs, how often models make the same mistakes and how much additional effort helps. Inference and routing/checking time and electricity should be measured on the intended hardware. Operation also requires current capacity, supported models, deadlines, carbon forecasts by site and time, and demand monitoring. Wider emissions claims need further evidence.
+
+## Verification and reproducibility
+
+Saved-log audits check costs, server use, outcomes, checking results and response times across all 46 runs. An equal-carbon test found a rounding error. Treating emissions differences within $10^{-10}$ gCO2 as ties corrected it; affected runs were repeated and older outputs excluded.
+
+The repository contains the code and configuration needed to repeat the study. Saved records include code copies, hashes (file fingerprints), package versions, simulation time, data splits, fitted coefficients and generated data. NumPy generates data [@harris2020]; saved results supply tables and Matplotlib figures [@hunter2007]. Rendering reads saved outputs. No private notes or LLM prompts are needed.
+
+```{=latex}
+\Needspace{12\baselineskip}
+```
+
+Install the versions in `requirements.txt`, then run these commands from the repository's top-level folder. The `study` output repeats the same 46 jobs as the separate main and stress outputs.
+
+```bash
+python scripts/run.py --profile final --fit-pre-answer
+python scripts/run.py --profile final --fit-checker
+python scripts/run.py --profile final --simulate-all
+python scripts/audit.py results/runs/final/study
+python scripts/analyse.py results/runs/final/study
+python scripts/make_report.py
+quarto render report/main.qmd --to pdf
+```
+
+# Conclusions
+
+```{=latex}
+\begingroup
+\raggedright
+\setlength{\parskip}{9pt}
+\setlength{\parindent}{0pt}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+```
+
+**Main finding.** Under the baseline assumptions, adapting the model and effort level improves the balance between service quality and resource use. Immediate keeps the earliest completion across sites for each model/effort choice. Compared with Fixed Bravo, which always uses Bravo at standard effort, it returns an acceptable response by the deadline for a larger share of requests, uses less work and reduces emissions from active electricity use. Mean response time also falls. However, the average daily 95th percentile, the time exceeded by about one response in twenty, rises. The lower mean therefore comes with a higher 95th-percentile response time.
+
+**Choosing a strategy.** Site-aware compares the earliest feasible processing at each site and can choose a cleaner location. It offers the preferred baseline balance when high service quality and short mean response times are priorities. Flexible adds later processing choices and reduces emissions slightly further relative to Site-aware, but requires much longer waits. Fixed Alfa always uses Alfa at standard effort; Mixture chooses Alfa or Bravo at standard effort with equal probability. Both use less work and electricity than the adaptive strategies but deliver fewer acceptable responses by the deadline. The choice therefore depends on service requirements, including whether users accept longer waits.
+
+**Limits and next step.** Harder tasks can reverse Immediate's emissions advantage over Fixed Bravo, and unreliable information weakens its quality advantage over that strategy. Under Immediate, open-ended tasks still receive worse service than routine tasks. Growing demand can raise total emissions even when emissions per request fall. Site-aware has not been tested under the stress scenarios. A pilot should therefore measure real task quality, checking errors and costs, how often models make the same mistakes, the energy used to generate responses and carbon forecast accuracy. It should track service by task category and total demand. Any adoption decision needs measured service and emissions benefits, with an explicit statement that this study counts active generation, routing and checking electricity only. The simulation alone does not prove carbon savings in practice.
+
+```{=latex}
+\par
+\endgroup
+```
+
+\newpage
+
+```{=latex}
+\begingroup
+\let\bfseries\mdseries
+```
+
+# Recommendation memo {.unnumbered}
+
+To: SWITCH's governing board\
+Subject: Pilot adaptive AI allocation with cleaner processing locations
+
+We recommend a limited pilot of Site-aware routing. This strategy selects the model and effort for each request and compares the earliest available processing at each site, allowing a cleaner location to be chosen within the deadline and work budget. It checks each response and allows at most one further attempt. Wider adoption should depend on measured results from representative agency tasks: the present study uses hypothetical models, workloads, sites and electricity profiles.
+
+Across five baseline days, Site-aware returns acceptable answers by their deadlines for 95.92\% of requests, compared with \BQuality{}\% when always using Bravo at standard effort. Site-aware also reduces emissions by \SiteSaving{}\% relative to Immediate, which adapts model and effort but chooses the earliest completion for each choice. The two adaptive strategies provide almost the same acceptable-on-time service. Site-aware's mean response time is \SiteSeconds{} seconds; its average daily 95th percentile is 23.45 seconds. These results favour Site-aware when high response quality and service within seconds are priorities, subject to checks on the slower responses.
+
+Use deliberate waiting only for tasks whose users accept longer delays. Flexible routing saves another \WaitSaving{}\% relative to Site-aware, but increases mean response time to \FlexibleMinutes{} minutes without materially improving overall service quality. Its small additional saving could also be lost to extra routing electricity. Requests should therefore have explicit waiting limits, even when their deadlines allow much longer delays.
+
+Before the pilot, agree minimum quality requirements for each task category and limits on response times. During it, independently review a sample of answers, measure checking errors, and assess whether another model or additional effort actually corrects failures. Measure electricity used for generation, routing and checking on the intended hardware, and verify site capacity and carbon forecasts. Compare service and emissions with a fixed-model baseline on comparable workloads. Track unanswered requests, missed deadlines and slow responses alongside averages; open-ended tasks need particular attention because they remain worse served in the simulation.
+
+Test Site-aware under harder tasks, unreliable quality estimates, inaccurate carbon forecasts and demand bursts before expanding the pilot. It was not included in the study's stress runs. Results for the other adaptive strategies show that harder tasks can reverse an emissions advantage and poor information can weaken quality gains. Retain a tested fallback policy and suspend optional waiting when service limits are breached or measured savings disappear.
+
+Approve wider use only if the pilot meets the agreed service requirements and demonstrates emissions benefits after all measured routing and checking costs. Monitor total demand and total emissions as well as emissions per request, since growing demand can erase efficiency gains. Any public savings claim must state its accounting boundary: this simulation counts active generation, routing and checking electricity, excluding idle electricity, cooling, networks and hardware manufacture.
+
+```{=latex}
+\par
+\endgroup
+```
+
+\newpage
+
+# References {.unnumbered}
+
+::: {#refs}
+:::
+
+\newpage
+
+# Report on the Use of AI {.unnumbered .unlisted}
+
+**Tool and model.** OpenAI Codex, using GPT-6.1 Sol, was the only AI assistance used in this work.
+
+**Purposes and extent.** Assistance covered critiquing our proposed frameworks, helping develop code to build the simulation and generate hypothetical data, and suggesting improvements to formal language and coherence throughout the report. All AI-generated code was closely guided by human input and reviewed and revised line by line by the team. AI suggestions for wording and critiques were evaluated by the team, and all final changes were applied through human intervention.
+
+**Verification performed.** The team checked all AI-generated code and corrected issues and irregularities. AI-generated proposals for improvements to the modelling and language were treated as suggestions; the team decided on and implemented the final changes through human input. Research and software references were checked against primary records or official documentation, and no published performance or energy measurements were used as simulation inputs. We also reviewed AI-assisted text and code for unattributed copying and checked that borrowed material was appropriately acknowledged. These checks helped us keep the work consistent and reproducible; they do not show that the simulation reflects real-world performance or guarantee that every element is original.
+
+**Accountability.** The team takes full responsibility for the submitted code, analysis, conclusions and written report.

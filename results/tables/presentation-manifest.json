@@ -1,0 +1,62 @@
+{
+  "generator_sha256": "b2045f91de61e4ec386a3a7daee2728bdb323b5004aec0a352e977cb10bfef37",
+  "analysis_manifest_sha256": "009e300ca58b966b870fdb37f671f1912c1cab80f8a1b3e039a8f0fae12deff1",
+  "configuration_sha256": "4b44d6852a6849a94edc72d71db683c12d8d9973376d1d92e7bc604624906063",
+  "historical_diagnostics_sha256": "d0ea7bbf921f15aad41fd980becc40334b521e8e76bc90807ab819089d35e2a4",
+  "calibration_inputs_sha256": {
+    "results/tables/pre-answer-calibration.csv": "f05327601bce957ea9b0eba6e2bdc64de4a0723201d0ab39ad94bd8b8fa7368b",
+    "results/tables/checker-calibration.csv": "b46b49e4951ace7a11a1e075a8b60c89262e6c67b4ecb76643c92591636d9504"
+  },
+  "worked_request": {
+    "scenario": "baseline",
+    "policy": "adaptive_immediate",
+    "seed": 20261016,
+    "request_id": 4,
+    "selection": "lowest request_id with exactly two executed attempts; no outcome filter",
+    "source_files_sha256": {
+      "results/runs/final/main/inputs/baseline/20261016/requests.jsonl": "c10af13fea4a3ac0ef412d84bcf505b4c96f1724ca356e1710bf8b57ddf10929",
+      "results/runs/final/main/baseline/adaptive_immediate/20261016/request-evaluations.csv": "9757c0e927ed1ba1b69983eb945923e89fec6dabf5a800923786e140f39fe9a0",
+      "results/runs/final/main/baseline/adaptive_immediate/20261016/attempts.jsonl": "0e2b8fad5c86485429b7a5af3c586f200a8c00ac803f23b226b0ba66148b46e4",
+      "results/runs/final/main/baseline/adaptive_immediate/20261016/checks.jsonl": "333c0136640526578613316434676d0d4553a401ca6fb5805d7582b7993c46b0",
+      "results/runs/final/main/baseline/adaptive_immediate/20261016/controls.jsonl": "bd94f31f5da9954b997f2bd2cfe45a0742481b26f2a4bb20f81a2b4f2db1d24d",
+      "results/runs/final/main/baseline/adaptive_immediate/20261016/decisions.jsonl": "10b50077b3868ec9d86ccea4caf0f76df97647c9381a1ecadc45ed0177d50b61"
+    }
+  },
+  "files": {
+    "results/figures/quality-resources.png": "7fcf965eeaec798c4683dc4a1967070dff8da9fc9829f50dceb149875cecb6d2",
+    "results/figures/placement-tradeoff.png": "d1213bb119e99ac71a6f37a0e02fb75de290f3953c77e3fad6974cf43064759e",
+    "results/figures/historical-calibration.png": "5723f25d349490488aa068c46989402925ac7eb2324cc7ccdf6e8f25324b5613",
+    "results/figures/workflow.png": "efd4b6e732f7df6cde3b345914f9ed0e4e3121e9f029e96d71ca9ed617ce0d13",
+    "results/figures/task-service.png": "5f9b1a390b6a79cf7579cf80646e1dc2aabac2eaed977b021ef69df57ec2ef22",
+    "results/tables/checker-shift.qmd": "fecf735e504f4c198f267fc206a8f6e932b763158a65422af70e9b89e16056b0",
+    "results/tables/stress-results.qmd": "2595e10d3616cc303a99beaf4e67de8d68cdbe493f4f2f8c98e3733b0d8d104d",
+    "results/tables/effort-recovery.qmd": "e555bcb306eebe968df0de9f3f736abf32b9b8bfdd56ee0c812ab91e64a1b7f3",
+    "results/tables/main-comparison.qmd": "8e9397f72059392968728824838f218af1a1b7ba3ec31806cf645b8b80578ef2",
+    "results/tables/rebound-results.qmd": "fd46195ed7990f8f8a9c41fe777ae67f86ee389936ce9e3bc988834abc4c015c",
+    "results/tables/placement-allocation.qmd": "9a22a5da7fa346c27fab896a57dfe3ef29802eba8ec622fae77f11eeab7bf1fe",
+    "results/tables/task-diagnostics.qmd": "ada9455339012ac1ef7d464ba87a317894484a70686a1c190bbc4282ec2efc4b",
+    "results/tables/predictor-diagnostics.qmd": "dafb6ff14a4fc9ca3225594fb23c1e353b0a5c9f0f161be28f4d3283bf965fb5",
+    "results/tables/worked-request.qmd": "7b5c4a8a70b42c7333bac67521cba4256a3afebfceb46a983dfda569b5fa633b",
+    "results/tables/paired-comparison.qmd": "ab99f5de63e3a22022e805f2655f51a3e1e696e3f379d319979cf74464748155",
+    "results/tables/report-values.tex": "c09705f010b697bb6d3c4e7a537c5c43ea5c4aefbc02a5cfac870c1423754557"
+  },
+  "workflow_figure_refresh": {
+    "generator_sha256": "73868ce3ad5dd429e475890306e87f0b2edfe3edd0619eb09940b4a59771205a"
+  },
+  "calibration_figure_refresh": {
+    "generator_sha256": "8bc2905de6dd9d1b092eae1bb1afda1f5c9741e923b84b048396ac7e936d6b9e",
+    "inputs_sha256": {
+      "results/tables/pre-answer-calibration.csv": "f05327601bce957ea9b0eba6e2bdc64de4a0723201d0ab39ad94bd8b8fa7368b",
+      "results/tables/checker-calibration.csv": "b46b49e4951ace7a11a1e075a8b60c89262e6c67b4ecb76643c92591636d9504"
+    }
+  },
+  "configuration_metadata_refresh": {
+    "current_configuration_sha256": "6c7926093d491d5b76fad08210ec813a7e19ace28bb4594969c760aad17c9b1a",
+    "change": "Administrative study status wording only; all scientific parameters unchanged. Original executed configuration hash retained above."
+  },
+  "generator_path_refresh": {
+    "path": "scripts/make_report.py",
+    "sha256": "69f24582cd7c9b534e0eb561286f8545b7a245fa4e84707ea53096eb0be9783b",
+    "change": "Files moved to scripts/; paths updated and documentation written in team voice. Calculations unchanged."
+  }
+}

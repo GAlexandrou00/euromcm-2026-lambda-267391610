@@ -1,0 +1,20 @@
+| Case | Policy | Acceptable on time (%) | Coverage (%) | mgCO2 / arrival |
+|---|---|---|---|---|
+| Equal carbon | Immediate | 95.85 | 100.00 | 33.473 |
+| Equal carbon | Flexible | 95.85 | 100.00 | 33.473 |
+| All urgent | Immediate | 95.85 | 100.00 | 13.976 |
+| All urgent | Flexible | 95.73 | 100.00 | 10.383 |
+| Harder tasks | Fixed Bravo | 86.82 | 100.00 | 18.353 |
+| Harder tasks | Immediate | 94.57 | 100.00 | 18.621 |
+| Harder tasks | Flexible | 94.44 | 100.00 | 13.146 |
+| Poor information | Fixed Bravo | 90.96 | 100.00 | 18.353 |
+| Poor information | Immediate | 91.65 | 100.00 | 17.080 |
+| Poor information | Flexible | 91.63 | 100.00 | 12.081 |
+| Carbon error | Fixed Bravo | 90.96 | 100.00 | 20.148 |
+| Carbon error | Immediate | 95.85 | 100.00 | 15.202 |
+| Carbon error | Flexible | 95.79 | 100.00 | 10.595 |
+| Demand burst | Fixed Bravo | 82.75 | 91.10 | 18.983 |
+| Demand burst | Immediate | 93.15 | 98.19 | 15.694 |
+| Demand burst | Flexible | 95.38 | 100.00 | 12.622 |
+
+: One-day control and stress comparisons. Policies share requests and potential outcomes within each case; the burst adds requests. {#tbl-stress}

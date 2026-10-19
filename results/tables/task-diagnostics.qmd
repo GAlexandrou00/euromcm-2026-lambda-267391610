@@ -1,0 +1,7 @@
+| Task | On time + acceptable (%) | Mean time (s) | Second attempt (%) |
+|---|---|---|---|
+| Routine | 97.34 | 2.59 | 10.87 |
+| Reasoning | 95.68 | 5.84 | 15.12 |
+| Open ended | 94.40 | 7.38 | 14.45 |
+
+: Immediate's five-day task means, with 100% coverage throughout. Retry percentages use requests; response times use returned responses. {#tbl-task-diagnostics}

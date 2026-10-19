@@ -1,0 +1,2 @@
+seed,baseline_scenario,baseline_policy,proposed_scenario,proposed_policy,baseline_arrivals,proposed_arrivals,extra_arrival_fraction,total_emission_change_fraction,per_arrival_emission_saving_fraction,acceptable_on_time_rate_difference,interpretation
+20261016,baseline,adaptive_immediate,burst,adaptive_flexible,4968.0,6346.0,0.27737520128824467,0.153652173443255,0.09685723327039242,-0.004705437840312299,constructed demand illustration; different populations; not measured demand response
