@@ -1,40 +1,73 @@
-# EuroMCM 2026: The Switching Point
+# The Switching Point · Carbon-aware AI routing
 
-We are team **267391610**. We study Problem λ using a hypothetical simulation of model/effort selection, response checking, second attempts, and processing location and timing. We compare six strategies across five baseline days and sixteen control/stress runs. We did not collect real model responses, agency requests or hardware energy measurements. You can reproduce our study without a paid API, GPU or external dataset.
+**🥈 Silver Medal · Undergraduate Division**  
+2026 European Mathematical Contest in Modelling (EuroMCM) · Problem λ · Team 267391610
 
-We keep the paper, summary and recommendation memo in [report/main.qmd](report/main.qmd). We build [report/267391610.pdf](report/267391610.pdf) from that source. We record our reproduction results in [the audit record](results/tables/final-audit.md).
+[Read the research paper](report/267391610.pdf) · [Explore the simulation](scripts/model.py) · [View the results](results/tables/policy_summary.csv)
 
-## Files
+Which AI model should answer a query? How much effort should it spend, which data centre should process it, and is it worth waiting for cleaner electricity?
 
-| File | How we use it |
-|---|---|
-| [config.json](config.json) | Assumed parameters, random seeds and experiment settings |
-| [scripts/model.py](scripts/model.py) | Request generation, predictors, routing, server scheduling and cost calculations |
-| [scripts/run.py](scripts/run.py) | Fits the predictors, runs experiments and saves results |
-| [scripts/audit.py](scripts/audit.py) | Checks saved costs, server schedules and outcomes |
-| [scripts/analyse.py](scripts/analyse.py) | Summarises results and compares strategies |
-| [scripts/make_report.py](scripts/make_report.py) | Creates figures, tables and headline values for the report |
-| [data/README.md](data/README.md) | Data fields, units and information available to the router |
-| [results/README.md](results/README.md) | Where results are saved and how they are generated |
+We built a Python simulation to make all four decisions for each incoming request. We compared six routing strategies on the same 25,176 requests across five simulated days.
 
-## Environment
+**Our recommendation was to choose a cleaner data centre before asking users to wait.** Compared with prioritising the earliest finish, choosing where to run each query cut simulated CO₂ emissions per request by **25.65%**. The share of acceptable answers delivered on time stayed near **96%**, while mean response time rose from **5.01 to 8.09 seconds**.
 
-We ran the project on our computer using Python **3.14.0** on macOS with Apple silicon. We list our package versions in [requirements.txt](requirements.txt). We build the PDF with Quarto **1.9.38** and XeLaTeX from TeX Live 2026.
+## What changed when we gave the router more choices?
+
+| Strategy | Acceptable by deadline | Mean response time | Electricity per day | CO₂ per request |
+| :--- | ---: | ---: | ---: | ---: |
+| Fixed Alfa | 81.90% | 2.08 s | 0.280 kWh | 5.413 mg |
+| Fixed Bravo | 91.36% | 6.10 s | 0.841 kWh | 18.497 mg |
+| Mixture | 86.81% | 4.07 s | 0.557 kWh | 11.204 mg |
+| Immediate | 95.95% | 5.01 s | 0.680 kWh | 14.079 mg |
+| **Site-aware** | **95.92%** | **8.09 s** | **0.678 kWh** | **10.468 mg** |
+| Flexible | 95.92% | 22.57 min | 0.679 kWh | 10.054 mg |
+
+*Five-day simulation averages. We count every incoming request when measuring service and emissions. Response times cover returned answers. Percentage savings average the daily reductions.*
+
+**Model and effort.** Always using Bravo at standard effort gave acceptable answers on time for 91.36% of requests. Immediate chose the model and effort for each query, checked the answer and could try again. Together, those changes raised the rate to 95.95% and cut emissions by 23.88%. Average response time improved, but the average daily 95th percentile rose from 8.79 to 14.89 seconds.
+
+**Location.** Immediate kept the earliest finish for each model and effort choice. Site-aware also considered data centres that could finish a little later using cleaner electricity. Daily electricity use barely changed. The emissions saving came largely from the difference in how much CO₂ each grid emitted per unit of electricity.
+
+**Timing.** Flexible could delay a job for up to two hours within its deadline. That saved a further 3.95% in emissions relative to Site-aware, but the average response took over 22 minutes. We would reserve this option for work that can wait.
+
+![Site Y becomes cleaner than Site X around midday. The chart on the right shows how deliberate waiting adds substantial delay for a small further emissions reduction.](results/figures/placement-tradeoff.png)
+
+## How the router makes a decision
+
+1. **Estimate answer quality.** Four logistic regression models use task type, estimated difficulty and workload size to predict the chance of an acceptable answer for each combination of Alfa or Bravo and standard or additional effort.
+2. **Find a feasible schedule.** A discrete-event simulation tracks busy servers across three data centres. The router rules out options that exceed the request’s deadline or computational budget.
+3. **Choose the lowest-emission option** among those with at least an 85% predicted chance of success. If none reaches that target, the router favours the feasible choice most likely to succeed.
+4. **Check the answer.** A separate predictor uses a simulated quality score to reassess the result. A failed check can trigger one more attempt. We count the electricity and time spent on routing, checking and both attempts.
+
+### One query with a 30-second deadline
+
+For a [recorded reasoning task](results/tables/worked-request.qmd), the router estimated that Alfa had a 64% chance of success at standard effort and 75% with extra effort. Bravo cleared the target at standard effort with an 87% chance.
+
+The router chose Bravo at Site Y. The first answer failed its check, so the router switched to Site X and increased Bravo’s effort. The second answer passed and the simulation confirmed it was acceptable. The full request took **22.8 seconds** and used **0.626 Wh** of electricity, producing **73.0 mg of CO₂**.
+
+## How we tested the strategy
+
+We trained the predictors on 4,000 synthetic requests and validated them on 1,000 more. During evaluation, the router could see only information available at decision time. We kept the true simulated outcomes hidden until scoring.
+
+We ran **30 baseline comparisons and 16 control and stress runs**. Harder tasks could reverse Immediate’s emissions advantage over Fixed Bravo. When all sites had the same carbon intensity, waiting offered no emissions benefit. We evaluated Site-aware only under baseline conditions.
+
+The models, requests and electricity use were simulated. We counted active computation and excluded cooling, idle servers and networking. A deployment would need measured hardware costs, real task outcomes and local grid forecasts to test whether these savings hold.
+
+[Assumptions and limitations](results/tables/claims-and-limitations.md) · [Stress test results](results/tables/stress-results.qmd) · [Verification record](results/tables/final-audit.md)
+
+<details>
+<summary><strong>Reproduce the study and rebuild the paper</strong></summary>
+
+We used Python 3.14.0 on Apple silicon, Quarto 1.9.38 and XeLaTeX from TeX Live 2026. The simulation requires no paid API, GPU or external dataset.
+
+From the repository root on macOS or Linux, run
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 python -m pip check
-```
 
-We use `.venv/bin/python` to run the installed environment directly. If you use Windows, activate it with `.venv\Scripts\Activate.ps1` in PowerShell or `.venv\Scripts\activate.bat` in Command Prompt. We exclude environments and caches from Git so you can create your own.
-
-## Complete reproduction
-
-We use the following commands from the repository root after activating the environment:
-
-```bash
 python scripts/run.py --profile final --fit-pre-answer
 python scripts/run.py --profile final --fit-checker
 python scripts/run.py --profile final --simulate-all
@@ -44,47 +77,13 @@ python scripts/make_report.py
 quarto render report/main.qmd --to pdf
 ```
 
-We run all 46 experiments with `--simulate-all`, keeping the fitted predictors fixed. We save the inputs, settings, models, source copies, logs and results. We give strategies the same requests and potential outcomes, and use hidden labels only to evaluate responses afterwards. We record Python runtime separately from the response times assumed in the simulation.
+To rebuild only the paper from the included tables and figures, run the final command. The full workflow regenerates the detailed logs and inputs excluded from Git.
 
-We originally saved 30 baseline runs in `results/runs/final/main` and sixteen control/stress runs in `results/runs/final/stress`. To reuse those outputs, we audit each collection and pass both to `scripts/analyse.py`. The commands above instead reproduce the same 46 runs in one `study` collection. We do not combine duplicate copies.
+| Project files | Purpose |
+| --- | --- |
+| [Configuration](config.json) and [data guide](data/README.md) | Assumptions, seeds, units and available inputs |
+| [Model](scripts/model.py) and [experiment runner](scripts/run.py) | Prediction, scheduling and simulation |
+| [Audit](scripts/audit.py) and [analysis](scripts/analyse.py) | Check costs and schedules, then compare strategies |
+| [Report generator](scripts/make_report.py) and [Quarto source](report/main.qmd) | Produce figures, tables and the paper |
 
-We share generated inputs across strategies within each scenario and seed. We use seeds 20261016–20261020 for the baseline and seed 20261016 for the control/stress illustrations. We report daily ranges rather than confidence intervals. We count work from failed searches, response checks and second attempts, and calculate service rates over all arriving requests.
-
-We exclude detailed logs and input caches from Git because our commands regenerate them. We include `results/tables/` and `results/figures/` so you can build the report immediately. We use a tolerance of 1e-10 gCO2 when comparing emissions, which avoids rounding differences in the equal-carbon control.
-
-## Development and diagnostics
-
-```bash
-python scripts/run.py --generate-data
-python scripts/run.py --fit-pre-answer
-python scripts/run.py --fit-checker
-python scripts/run.py --simulate-all --output-dir results/runs/development/placement
-python scripts/audit.py results/runs/development/placement
-```
-
-We use the smaller development profile, with 100 historical requests and 20 expected daily arrivals, when inspecting the implementation. We use the final profile for the reported findings. `--generate-data` saves inputs without fitting/routing. `--simulate-fixed` runs only the three unchecked fixed policies; `--simulate-immediate` adds immediate adaptive execution. `--preview-initial-routing` saves independent empty-calendar decisions, not a shared schedule or performance experiment.
-
-We use `--scenario`, `--policy` and `--seed` to select planned experiments. We use `--output-dir`, `--pre-answer-models` and `--checker-model` to choose file locations. To inspect settings without running an experiment, we use `--print-config` or `--save-config PATH`. You can see all options with `python scripts/run.py --help`.
-
-When we change assumptions or model logic, we rerun the affected experiments, audits, analysis and figures. For wording changes, we only rebuild the PDF. We retain the code, settings, seeds, fitted coefficients and package versions needed to reproduce the study.
-
-## Reproduction
-
-We repeated the study from a copy containing the source files but no saved inputs. The two fitted models, 414 numerical result files and eleven analysis CSVs matched the original outputs. This used the same installed Python environment. Details are in the [audit record](results/tables/final-audit.md). Running `python scripts/run.py` without a mode only loads the settings; use the commands above to run the experiments.
-
-We include the report source, PDF and compact results, and exclude the regenerable run logs and Python environment.
-
-
-## Editing the project
-
-We edit report wording and references in `report/main.qmd`, model logic in `scripts/model.py`, and assumptions in `config.json`. We generate figures and tables through `scripts/make_report.py` after updating any affected results.
-
-## Report build details
-
-We keep the report configuration, headers and bibliography inside `report/main.qmd`. We use `table-layout.lua` to format tables. We build the PDF from saved outputs without repeating the simulation.
-
-We treat emissions within 1e-10 gCO2 of the minimum as ties. Among qualified choices, we resolve ties by checked completion, declared model/effort and site order, server ID and start time. Below the quality target, we resolve equal highest predictions by completion time, then emissions and the same ordering. We retain earliest completion for below-target choices in carbon-aware modes. We implement these rules in `scripts/model.py` and `config.json`.
-
-We process simultaneous events in this order: generation completions, carbon/availability observations, response returns and check completions, routing completions, redispatches and arrivals, then generation starts. We resolve remaining ties by original arrival, request ID and insertion order. We reserve actual generation durations without rounding to carbon intervals. For Flexible, we also consider free intervals at future 15-minute boundaries, remove duplicate choices, and enforce the two-hour start horizon and original deadline. We select for one request at a time.
-
-We calculate the additional-energy limits from `emissions_per_arrival_gco2_difference` in `results/tables/paired_summary.csv`. We negate the five-day mean difference and multiply by 3,600,000/100 to obtain joules at Site X. We obtain 129.988 J for Site-aware over Immediate and 14.895 J for Flexible over Site-aware, rounded to 130 J and 15 J in the paper. We interpret these as break-even allowances beyond the costs already counted, not measured overheads.
+</details>
