@@ -4,8 +4,7 @@
     "problem": "EuroMCM 2026 Lambda: The Switching Point",
     "team": "267391610",
     "scope": "fully synthetic simulation",
-    "parameter_status": "hypothetical assumptions; not empirical measurements",
-    "implementation_status": "numerical study and local report/reproduction complete; external submission checks remain"
+    "parameter_status": "hypothetical assumptions; not empirical measurements"
   },
   "units": {
     "time": "seconds since simulated midnight",

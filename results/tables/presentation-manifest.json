@@ -51,12 +51,12 @@
     }
   },
   "configuration_metadata_refresh": {
-    "current_configuration_sha256": "6c7926093d491d5b76fad08210ec813a7e19ace28bb4594969c760aad17c9b1a",
-    "change": "Administrative study status wording only; all scientific parameters unchanged. Original executed configuration hash retained above."
+    "current_configuration_sha256": "a0aa712372d4b93c3a609637cf342bb25c1f1f6051d67499ab723406cfc6e0e1",
+    "change": "Only study metadata changed. All scientific parameters are unchanged. The original configuration hash is retained above."
   },
   "generator_path_refresh": {
     "path": "scripts/make_report.py",
     "sha256": "69f24582cd7c9b534e0eb561286f8545b7a245fa4e84707ea53096eb0be9783b",
-    "change": "Files moved to scripts/; paths updated and documentation written in team voice. Calculations unchanged."
+    "change": "Updated paths after moving files to scripts/. Calculations unchanged."
   }
 }
